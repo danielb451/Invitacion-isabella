@@ -1,7 +1,19 @@
 const $=s=>document.querySelector(s);let rows=[],editing;
 async function api(path,method='GET',data){const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});const b=await r.json();if(!r.ok)throw Error(b.error||'Error');return b;}
 function show(v){$('#login').hidden=v;$('#panel').hidden=!v;$('#logout').hidden=!v;}
-async function load(){try{rows=await api('admin/invites');show(true);render();loadLeads();}catch(e){show(false);if(e.message!=='Inicia sesión')$('#loginError').textContent=e.message;}}
+const inbox=location.pathname.replace(/\/$/,'')==='/consultas';
+$('#management').hidden=inbox;
+$('#inbox').hidden=!inbox;
+if(inbox){
+  document.title='Consultas · Bauttech';
+  $('#login h2').textContent='Acceso a consultas';
+  $('header h1').textContent='Bauttech';
+}
+async function load(){try{
+  rows=await api(inbox?'admin/leads':'admin/invites');
+  show(true);
+  if(inbox)renderLeads();else render();
+}catch(e){show(false);if(e.message!=='Inicia sesión')$('#loginError').textContent=e.message;}}
 $('#loginForm').onsubmit=async e=>{e.preventDefault();try{const result=await api('login','POST',{username:$('#username').value.trim(),password:$('#password').value,newPassword:$('#newPassword').value});
 if(result.change){
   $('#newLabel').hidden=false;
@@ -16,7 +28,15 @@ $('#loginError').textContent='';
 $('#password').value='';await load();}catch(e){$('#loginError').textContent=e.message;}};
 $('#logout').onclick=async()=>{await api('logout','POST');show(false);};
 $('#create').onsubmit=async e=>{e.preventDefault();try{const v=await api('admin/invites','POST',{name:$('#name').value,passes:Number($('#passes').value),lang:$('#lang').value});$('#message').textContent='Invitación creada: '+location.origin+'/'+v.code;e.target.reset();await load();}catch(e){$('#message').textContent=e.message;}};
-function render(){const active=rows.filter(r=>r.active);let values=[['Invitaciones activas',active.length],['Pases asignados',active.reduce((a,r)=>a+r.passes,0)],['Pases confirmados',active.reduce((a,r)=>a+r.confirmed,0)],['Pendientes',active.filter(r=>r.status==='pending').length]];$('#stats').replaceChildren(...values.map(([s,n])=>{const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');b.textContent=n;t.textContent=s;d.append(b,t);return d;}));const total=values[1][1], confirmed=values[2][1];
+function render(){const active=rows.filter(r=>r.active);let values=[['Invitaciones activas',active.length],['Pases asignados',active.reduce((a,r)=>a+r.passes,0)],['Pases confirmados',active.reduce((a,r)=>a+r.confirmed,0)],['Pendientes',active.filter(r=>r.status==='pending').length]];$('#stats').replaceChildren(...values.map(([s,n])=>{const d=document.createElement('div'),b=document.createElement('b'),t=document.createElement('span');b.textContent=n;t.textContent=s;d.append(b,t);
+const filter=['','', 'accepted','pending'][values.findIndex(item=>item[0]===s)];
+d.tabIndex=0;
+d.setAttribute('role','button');
+d.onclick=()=>{$('#filter').value=filter;$('#search').value='';render();$('.list-head').scrollIntoView({behavior:'smooth'});};
+d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.click();}};
+return d;}));const total=values[1][1], confirmed=values[2][1];
+$('#ring').textContent=Math.round(total?100*confirmed/total:0)+'%';
+$('#ring').style.setProperty('--amount',$('#ring').textContent);
 $('#meter').style.width=(total?100*confirmed/total:0)+'%';
 $('#summary').textContent=confirmed+' de '+total+' pases confirmados · '+active.filter(r=>r.status==='declined').length+' invitaciones declinadas';
 const filter=$('#filter').value;
@@ -78,24 +98,23 @@ async function removeInvite(row){
     await load();
   }catch(e){alert(e.message);}
 }
-async function loadLeads(){
-  const tab=$('#tabLeads');
-  try{
-    const list=await api('admin/leads');
-    tab.hidden=!list.length;
-    tab.textContent='Consultas · '+list.length;
-    $('#entries').replaceChildren();
-    for(const row of list){
-      const card=document.createElement('article');
-      for(const value of [row.fullName,row.phone,row.email,row.kind,row.date,row.message,new Date(row.created).toLocaleString('es')]){
-        if(!value)continue;
-        const line=document.createElement('p');
-        line.textContent=value;
-        card.append(line);
-      }
-      $('#entries').append(card);
+
+function renderLeads(){
+  const query=$('#findLead').value.trim().toLowerCase();
+  const entries=$('#entries');
+  entries.replaceChildren();
+  for(const row of rows){
+    if(!Object.values(row).join(' ').toLowerCase().includes(query))continue;
+    const card=document.createElement('article');
+    for(const text of [row.fullName,row.kind,row.date,row.phone,row.email,row.message,new Date(row.created).toLocaleString('es')]){
+      if(!text)continue;
+      const line=document.createElement('p');
+      line.textContent=text;
+      card.append(line);
     }
-  }catch{tab.hidden=true;}
+    entries.append(card);
+  }
+  if(!entries.children.length) entries.textContent=query?'Sin coincidencias.':'Aún no hay consultas.';
 }
-$('#tabLeads').onclick=()=>$('#drawer').showModal();
-$('#closeDrawer').onclick=()=>$('#drawer').close();
+$('#reloadInbox').onclick=load;
+$('#findLead').oninput=renderLeads;

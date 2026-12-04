@@ -62,7 +62,7 @@ if(p.startsWith('/fotos/')) {
   res.writeHead(404);
   return res.end();
 }
-if(p==='/admin')return serve(res,resolve(pub,'admin.html'));
+if(p==='/admin'||p==='/consultas')return serve(res,resolve(pub,'admin.html'));
 if(p==='/'||/^\/[\w-]{1,100}$/.test(p))return serve(res,resolve(pub,'index.html'));
 const file=resolve(pub,'.'+p);if(file.startsWith(pub+sep))return serve(res,file);res.writeHead(404);res.end();
 }catch(e){json(res,400,{error:'No se pudo procesar la solicitud'});}

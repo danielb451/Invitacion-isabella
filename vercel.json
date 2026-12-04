@@ -7,6 +7,10 @@
       "destination": "/api/router?route=:path*"
     },
     {
+      "source": "/consultas",
+      "destination": "/admin.html"
+    },
+    {
       "source": "/admin",
       "destination": "/admin.html"
     },

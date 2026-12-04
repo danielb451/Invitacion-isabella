@@ -1,5 +1,6 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6e6d4"><meta name="description" content="Isabella · Mis XV años · 6 de febrero de 2027"><title>Isabella · XV</title><link rel="stylesheet" href="/style.css"></head><body>
-<div id="intro" class="intro">
+<div id="loading" role="status"><div><i>Isabella</i><progress max="100" value="0"></progress><small id="percent">0%</small></div></div>
+<div id="intro" inert class="intro">
   <div class="envelope">
     <div class="lining"></div><div class="lower-paper"></div><div class="upper-paper"></div>
     <div class="rays" aria-hidden="true"></div>
@@ -9,7 +10,7 @@
   <button id="skip" class="skip" data-t="skip">Omitir animación</button>
 </div>
 <div class="fixed-controls"><button id="language">EN</button><button id="music" aria-label="Música">♫</button></div>
-<audio id="audio" src="/assets/musica.mp3" preload="none" loop></audio>
+<audio id="audio" src="/assets/musica.mp3" preload="auto" loop></audio>
 <main id="main" inert>
 <section class="hero">
   <div class="stationery">
@@ -47,7 +48,7 @@
     <h2 data-t="event"></h2><p class="eyebrow" data-t="day"></p><p data-t="time"></p>
     <h3>Beautiful Creation Events Center</h3>
     <p>13590 Minnieville Rd<br>Woodbridge, VA 22192</p>
-    <iframe class="map" title="Beautiful Creation Events Center · Woodbridge" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Beautiful%20Creation%20Events%20Center%2C%2013590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192&amp;z=16&amp;output=embed"></iframe>
+    <iframe class="map" title="Beautiful Creation Events Center · Woodbridge" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Beautiful%20Creation%20Events%20Center%2C%2013590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192&amp;z=16&amp;output=embed"></iframe>
     <a class="button" href="https://share.google/nC7cGha6hKx3TpQR6" target="_blank" rel="noopener noreferrer" data-t="map"></a>
     <button id="copy" class="text-button" data-t="copy"></button><small id="copied" role="status"></small>
   </div>

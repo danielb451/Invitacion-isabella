@@ -266,26 +266,64 @@ $('#gallery').addEventListener('touchend',e=>{
 $('#gallery').addEventListener('touchcancel',()=>updateSlide(0));
 document.addEventListener('visibilitychange',()=>updateSlide(0));
 reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;albumLabels();updateSlide(0);});
-if (code) {
-  try {
-    const res=await fetch('/api/invite/'+encodeURIComponent(code));
-    if(!res.ok) throw new Error();
-    guest=await res.json();
-    lang=guest.lang;
-  } catch { failed=true; }
-}
-startForm();
-setLang(lang);
-setInterval(count,1000);
-buildAlbum();
-if (!offlinePreview) {
-  try {
+async function prepare() {
+  const bar = $('#loading progress');
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const image = async src => {
+    const img = new Image();
+    img.src = src;
+    await img.decode();
+  };
+  async function loadMedia(element) {
+    if (!offlinePreview) {
+      const response = await fetch(element.src);
+      if (!response.ok) throw Error();
+      element.src = URL.createObjectURL(await response.blob());
+    }
+    if (element.readyState >= 3) return;
+    await new Promise(resolve => {
+      element.addEventListener('canplay', resolve, {once:true});
+      element.addEventListener('error', resolve, {once:true});
+      element.load();
+    });
+  }
+  async function getGuest() {
+    if (!code) return;
+    try {
+      const res = await fetch('/api/invite/'+encodeURIComponent(code), {signal:AbortSignal.timeout(15000)});
+      if (!res.ok) throw Error();
+      guest = await res.json();
+      lang = guest.lang;
+    } catch { failed=true; }
+  }
+  async function album() {
+    if (offlinePreview) return;
     const list=await (await fetch('/assets/gallery.json')).json();
     if(Array.isArray(list)) photos=list.filter(url=>typeof url==='string' && url.trim());
-    if(photos.length) buildAlbum();
-  } catch { /* The illustrated album remains available offline. */ }
+    await Promise.allSettled(photos.map(image));
+  }
+  const backgrounds = ['.upper-paper','#details','.venue','.blush','.clock'].map((selector,i)=>{
+    const pseudo = i===0 ? null : i===4 ? '::after' : '::before';
+    const style=getComputedStyle($(selector),pseudo).backgroundImage;
+    return style.slice(5,-2);
+  });
+  const tasks = [getGuest(),album(),document.fonts.ready,image(breeze.poster),
+    ...backgrounds.filter(Boolean).map(image),loadMedia(audio),loadMedia(breeze)];
+  let complete=0;
+  await Promise.all([wait(1650),...tasks.map(async task=>{
+    await Promise.race([task.catch(()=>{}),wait(16000)]);
+    bar.value=Math.round(++complete/tasks.length*100);
+    $('#percent').textContent=bar.value+'%';
+  })]);
+  startForm();
+  setLang(lang);
+  setInterval(count,1000);
+  buildAlbum();
+  $('#intro').inert=false;
+  $('#loading').classList.add('ready');
+  setTimeout(()=>$('#loading').remove(),650);
 }
-
+await prepare();
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {

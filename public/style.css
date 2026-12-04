@@ -71,22 +71,18 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 }
 .opening .glints { opacity: 1; }
 .opening .glints i { animation: scatter var(--flight) var(--delay) ease-out both; }
-.opening .upper-paper { animation: unfold 3.55s .55s cubic-bezier(.42,0,.24,1) both; }
+
 .opening .lower-paper {
   clip-path: polygon(0 31.2%,32% 45.9%,31% 50.9%,33% 54.9%,40% 57.4%,48% 57.9%,56% 57.2%,63% 55.4%,67% 52.4%,68% 45.9%,100% 30.5%,100% 100%,0 100%);
-  animation: descend 3.8s 2s ease-in both;
+  animation: soften 2.4s 3s both;
 }
 .opening .open-surface { opacity: 0; transition: opacity .55s; }
 .opening .light { animation: glow 7.9s ease-in-out both; }
 .opening .rays { animation: shine 7.5s .25s ease-in-out both; }
 .opening { animation: dissolve 3.1s 4.9s both; pointer-events: none; }
 .opening .skip { pointer-events: auto; }
-@keyframes unfold {
-  0% { transform: rotateX(0); }
-  40% { filter: brightness(1.16); }
-  100% { transform: rotateX(155deg); opacity: 0; }
-}
-@keyframes descend { to { transform: translateY(110%); } }
+
+
 @keyframes scatter {
   0% { opacity: 0; transform: scale(.15); }
   22% { opacity: 1; }
@@ -360,8 +356,8 @@ body.locked { overflow:hidden; }
 @keyframes foil { 0%,25%{background-position:100% center} 70%,100%{background-position:0 center} }
 @keyframes breathe { to{filter:brightness(1.045) saturate(1.06)} }
 .open-label {top:64%;font-size:clamp(20px,5.8vw,28px);text-shadow:0 1px 4px #fff3e6;}
-.opening .upper-paper { transform-origin:50% 23.6%; animation:lift 3.8s .45s cubic-bezier(.37,.04,.22,1) both; }
-@keyframes lift {0%{transform:rotateX(0)} 46%{filter:brightness(1.14);opacity:1} 100%{transform:rotateX(146deg) translateY(-16%);opacity:0}}
+
+
 @media(prefers-reduced-motion:reduce){.intro:not(.opening) .envelope,.intro:not(.opening) .open-surface::before{animation:none!important}}
 .brand {text-align:center;padding:35px 8% 44px;color:#724342;background:#f7e8d5}
 .brand .made{font:italic 20px Georgia;border-bottom:1px solid #ba925b80;margin:0 auto 26px;padding-bottom:24px}
@@ -374,3 +370,18 @@ body.locked { overflow:hidden; }
 .brand small:last-child{font-size:11px;letter-spacing:.02em;font-weight:400}
 #lead{text-align:left}#lead button{display:block;margin:20px auto}
 #guest{font:italic 20px/1.6 Georgia}#retry{margin-top:16px}
+
+#loading { position:fixed; inset:0; z-index:100; background:#f7e8d5; display:grid; place-items:center; text-align:center; transition:opacity .6s; }
+#loading.ready { opacity:0; pointer-events:none; }
+#loading i { display:block; color:#783a47; font:italic 52px Georgia; }
+#loading progress { display:block; margin:20px auto 8px; width:180px; height:5px; border:0; appearance:none; accent-color:#aa7844; }
+#loading progress::-webkit-progress-bar { background:#ead0b3; border-radius:12px; }
+#loading progress::-webkit-progress-value { background:#a06a34; border-radius:12px; transition:width .35s; }
+#loading small { letter-spacing:.12em; color:#744839; }
+.opening .upper-paper { animation:upward 4s .3s cubic-bezier(.4,0,.22,1) both; }
+@keyframes upward { from { transform:translateY(0); } to { transform:translateY(-60%); } }
+@keyframes soften { to {opacity:0;} }
+.opening .envelope::after { content:''; position:absolute; inset:0; pointer-events:none; background:radial-gradient(ellipse at 50% 46%,#fffdf4 20%,#fff3cb 65%,#ffdf99); animation:flood 5.6s both; }
+@keyframes flood { 0%,30%{opacity:0} 62%{opacity:.48} 89%,100%{opacity:1} }
+.glints { z-index:2; }
+.opening .glints i { box-shadow:0 0 12px 4px #ffdc82; }
