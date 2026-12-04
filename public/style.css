@@ -363,3 +363,14 @@ body.locked { overflow:hidden; }
 .opening .upper-paper { transform-origin:50% 23.6%; animation:lift 3.8s .45s cubic-bezier(.37,.04,.22,1) both; }
 @keyframes lift {0%{transform:rotateX(0)} 46%{filter:brightness(1.14);opacity:1} 100%{transform:rotateX(146deg) translateY(-16%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro:not(.opening) .envelope,.intro:not(.opening) .open-surface::before{animation:none!important}}
+.brand {text-align:center;padding:35px 8% 44px;color:#724342;background:#f7e8d5}
+.brand .made{font:italic 20px Georgia;border-bottom:1px solid #ba925b80;margin:0 auto 26px;padding-bottom:24px}
+.monogram{font:bold italic 53px/.95 Georgia;letter-spacing:-.14em;padding-right:.14em;color:#895432}
+.brand strong,.brand small{display:block;font:600 12px system-ui;letter-spacing:.09em}
+.brand strong+small{font-size:10px;letter-spacing:.3em}
+#want{display:block;margin:22px auto 12px;background:transparent;border:none;font:bold italic 24px Georgia;min-height:48px;color:#793743;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#b79a71}
+.social{display:flex;gap:10px;justify-content:center;margin:22px 0 28px;flex-wrap:wrap}
+.social a{font:12px system-ui;letter-spacing:.09em;text-transform:uppercase;padding:14px;border:1px solid #a77952;text-decoration:none;min-width:42%}
+.brand small:last-child{font-size:11px;letter-spacing:.02em;font-weight:400}
+#lead{text-align:left}#lead button{display:block;margin:20px auto}
+#guest{font:italic 20px/1.6 Georgia}#retry{margin-top:16px}

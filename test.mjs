@@ -6,12 +6,14 @@ test('Acceso, edición, pases, respuesta privada y eliminación',async()=>{
   const password=randomBytes(10).toString('hex');
   const initial=JSON.stringify({username:'admin',salt:'test',hash:scryptSync(password,'test',64).toString('hex'),initial:true});
   const db=new Map([['isabella:xv27:user:admin',initial]]);
-  const rows=new Map();
+  const rows=new Map(),leads=[];
   const real=global.fetch;
   global.fetch=async(_,options)=>{
     const [cmd,key,a,b,c,d]=JSON.parse(options.body);
     let result=null;
     switch(cmd){
+      case 'LPUSH':leads.unshift(a);break;
+      case 'LRANGE':result=leads;break;
       case 'GET':result=db.get(key)??null;break;
       case 'SET':db.set(key,a);break;
       case 'INCR':result=1;break;
@@ -39,6 +41,8 @@ test('Acceso, edición, pases, respuesta privada y eliminación',async()=>{
   try{
     const route='admin/invites';
     await call(route,'GET',null,401);
+    await call('admin/leads','GET',null,401);
+    await call('leads','POST',{fullName:'Ana',phone:'+591 77952882',email:'',kind:'XV',date:'',message:'Mensaje',ok:'on'},201);
     assert.equal((await call('login','POST',{username:'admin',password})).change,true);
     await call('login','POST',{username:'admin',password,newPassword:password+'z'});
     const row=await call(route,'POST',{name:'Familia',lang:'es',passes:2},201);
@@ -49,6 +53,11 @@ test('Acceso, edición, pases, respuesta privada y eliminación',async()=>{
     await call(guest,'POST',{confirmed:2,details});
     assert.equal((await call(guest)).response,undefined);
     assert.equal(JSON.parse((await call(route))[0].response).note,'Saludos');
+    assert.equal((await call('admin/leads'))[0].fullName,'Ana');
+    for(const status of ['pending','declined','accepted']){
+      const updated=await call(guest,'POST',{status,confirmed:status==='accepted'?2:0,details:{fullName:'Ana',note:'Hola'}});
+      assert.equal(updated.status,status);
+    }
     await call(path,'DELETE');
     await call(guest,'GET',null,404);
     await call('logout','POST',{});

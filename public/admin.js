@@ -1,7 +1,7 @@
 const $=s=>document.querySelector(s);let rows=[],editing;
 async function api(path,method='GET',data){const r=await fetch('/api/'+path,{method,headers:{'Content-Type':'application/json'},...(data?{body:JSON.stringify(data)}:{})});const b=await r.json();if(!r.ok)throw Error(b.error||'Error');return b;}
 function show(v){$('#login').hidden=v;$('#panel').hidden=!v;$('#logout').hidden=!v;}
-async function load(){try{rows=await api('admin/invites');show(true);render();}catch(e){show(false);if(e.message!=='Inicia sesión')$('#loginError').textContent=e.message;}}
+async function load(){try{rows=await api('admin/invites');show(true);render();loadLeads();}catch(e){show(false);if(e.message!=='Inicia sesión')$('#loginError').textContent=e.message;}}
 $('#loginForm').onsubmit=async e=>{e.preventDefault();try{const result=await api('login','POST',{username:$('#username').value.trim(),password:$('#password').value,newPassword:$('#newPassword').value});
 if(result.change){
   $('#newLabel').hidden=false;
@@ -20,7 +20,7 @@ function render(){const active=rows.filter(r=>r.active);let values=[['Invitacion
 $('#meter').style.width=(total?100*confirmed/total:0)+'%';
 $('#summary').textContent=confirmed+' de '+total+' pases confirmados · '+active.filter(r=>r.status==='declined').length+' invitaciones declinadas';
 const filter=$('#filter').value;
-const q=$('#search').value.toLowerCase();$('#rows').replaceChildren();for(const r of rows.filter(r=>r.name.toLowerCase().includes(q)&&(!filter||filter===(r.active?r.status:'inactive')))){const tr=document.createElement('tr');const status=!r.active?'Desactivada':({pending:'Pendiente',accepted:'Confirmado',declined:'No asiste'}[r.status]);for(const [i,v] of [r.name,r.passes,r.lang.toUpperCase(),status,r.confirmed].entries()){const td=document.createElement('td');if(i===3){const s=document.createElement('span');s.className='pill '+(r.active?r.status:'');s.textContent=v;td.append(s);}else td.textContent=v;tr.append(td);}const td=document.createElement('td');for(const [label,fn] of [['Respuesta',()=>showAnswer(r)],['Copiar',async()=>{const url=location.origin+'/'+r.code;try{await navigator.clipboard.writeText(url);$('#message').textContent='Enlace copiado.';}catch{prompt('Copia el enlace:',url);}}],['WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent('Isabella XV · '+location.origin+'/'+r.code),'_blank','noopener,noreferrer')],['Editar',()=>edit(r)],['Eliminar',()=>removeInvite(r)]]){const b=document.createElement('button');b.textContent=label;b.className=label==='Eliminar'?'danger':'secondary';b.onclick=fn;td.append(b);}tr.append(td);$('#rows').append(tr);}}
+const q=$('#search').value.toLowerCase();$('#rows').replaceChildren();for(const r of rows.filter(r=>r.name.toLowerCase().includes(q)&&(!filter||filter===(r.active?r.status:'inactive')))){const tr=document.createElement('tr');const status=!r.active?'Desactivada':({pending:'Pendiente',accepted:'Confirmado',declined:'No asistirá'}[r.status]);for(const [i,v] of [r.name,r.passes,r.lang.toUpperCase(),status,r.confirmed].entries()){const td=document.createElement('td');if(i===3){const s=document.createElement('span');s.className='pill '+(r.active?r.status:'');s.textContent=v;td.append(s);}else td.textContent=v;tr.append(td);}const td=document.createElement('td');for(const [label,fn] of [['Respuesta',()=>showAnswer(r)],['Copiar',async()=>{const url=location.origin+'/'+r.code;try{await navigator.clipboard.writeText(url);$('#message').textContent='Enlace copiado.';}catch{prompt('Copia el enlace:',url);}}],['WhatsApp',()=>window.open('https://wa.me/?text='+encodeURIComponent('Isabella XV · '+location.origin+'/'+r.code),'_blank','noopener,noreferrer')],['Editar',()=>edit(r)],['Eliminar',()=>removeInvite(r)]]){const b=document.createElement('button');b.textContent=label;b.className=label==='Eliminar'?'danger':'secondary';b.onclick=fn;td.append(b);}tr.append(td);$('#rows').append(tr);}}
 function edit(r){editing=r;$('#editName').value=r.name;$('#editPasses').value=r.passes;$('#editLang').value=r.lang;$('#editActive').value=r.active;$('#editError').textContent='';$('#edit').showModal();}
 $('#cancel').onclick=()=>$('#edit').close();$('#editForm').onsubmit=async e=>{e.preventDefault();try{await api('admin/invites/'+editing.code,'PATCH',{name:$('#editName').value,passes:Number($('#editPasses').value),lang:$('#editLang').value,active:Number($('#editActive').value)});$('#edit').close();await load();}catch(e){$('#editError').textContent=e.message;}};
 $('#search').oninput=render;
@@ -78,3 +78,24 @@ async function removeInvite(row){
     await load();
   }catch(e){alert(e.message);}
 }
+async function loadLeads(){
+  const tab=$('#tabLeads');
+  try{
+    const list=await api('admin/leads');
+    tab.hidden=!list.length;
+    tab.textContent='Consultas · '+list.length;
+    $('#entries').replaceChildren();
+    for(const row of list){
+      const card=document.createElement('article');
+      for(const value of [row.fullName,row.phone,row.email,row.kind,row.date,row.message,new Date(row.created).toLocaleString('es')]){
+        if(!value)continue;
+        const line=document.createElement('p');
+        line.textContent=value;
+        card.append(line);
+      }
+      $('#entries').append(card);
+    }
+  }catch{tab.hidden=true;}
+}
+$('#tabLeads').onclick=()=>$('#drawer').showModal();
+$('#closeDrawer').onclick=()=>$('#drawer').close();

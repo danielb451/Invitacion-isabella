@@ -363,6 +363,17 @@ body.locked { overflow:hidden; }
 .opening .upper-paper { transform-origin:50% 23.6%; animation:lift 3.8s .45s cubic-bezier(.37,.04,.22,1) both; }
 @keyframes lift {0%{transform:rotateX(0)} 46%{filter:brightness(1.14);opacity:1} 100%{transform:rotateX(146deg) translateY(-16%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.intro:not(.opening) .envelope,.intro:not(.opening) .open-surface::before{animation:none!important}}
+.brand {text-align:center;padding:35px 8% 44px;color:#724342;background:#f7e8d5}
+.brand .made{font:italic 20px Georgia;border-bottom:1px solid #ba925b80;margin:0 auto 26px;padding-bottom:24px}
+.monogram{font:bold italic 53px/.95 Georgia;letter-spacing:-.14em;padding-right:.14em;color:#895432}
+.brand strong,.brand small{display:block;font:600 12px system-ui;letter-spacing:.09em}
+.brand strong+small{font-size:10px;letter-spacing:.3em}
+#want{display:block;margin:22px auto 12px;background:transparent;border:none;font:bold italic 24px Georgia;min-height:48px;color:#793743;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#b79a71}
+.social{display:flex;gap:10px;justify-content:center;margin:22px 0 28px;flex-wrap:wrap}
+.social a{font:12px system-ui;letter-spacing:.09em;text-transform:uppercase;padding:14px;border:1px solid #a77952;text-decoration:none;min-width:42%}
+.brand small:last-child{font-size:11px;letter-spacing:.02em;font-weight:400}
+#lead{text-align:left}#lead button{display:block;margin:20px auto}
+#guest{font:italic 20px/1.6 Georgia}#retry{margin-top:16px}
 </style></head><body>
 <div id="intro" class="intro">
   <div class="envelope">
@@ -426,57 +437,44 @@ body.locked { overflow:hidden; }
   </div>
 </section>
 <section class="section blush"><h2 data-t="dress"></h2><p data-t="pending"></p></section>
-<section class="section music-note">
-  <div class="notes" aria-hidden="true">♫</div>
-  <h2 data-t="dance"></h2><p data-t="songText"></p>
-  <a href="#song" class="button" data-t="suggest"></a>
-</section>
+
 <section class="section faq">
   <h2 data-t="questions"></h2>
   <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
   <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
   <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
-  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+
   <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
 </section>
 <section class="section rsvp" id="confirm">
   <h2 data-t="rsvp"></h2><p data-t="deadline"></p>
   <div id="guest"></div>
   <p id="preview" data-t="preview" hidden></p>
-  <form id="rsvp-form" hidden>
-    <p class="hint" data-t="required"></p>
-    <fieldset>
-      <legend data-t="contact"></legend>
-      <label><span data-t="full"></span><input name="fullName" required maxlength="100" autocomplete="name" pattern=".*\S.*"></label>
-      <label><span data-t="phone"></span><input type="tel" name="phone" required maxlength="35" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567"></label>
-      <label><span data-t="email"></span><input name="email" type="email" maxlength="200" autocomplete="email"></label>
-      <label><span data-t="channel"></span><select name="channel"><option>WhatsApp</option><option value="SMS">SMS</option><option value="Call" data-t="call"></option></select></label>
-    </fieldset>
-    <fieldset>
-      <legend data-t="attend"></legend>
-      <label class="choice"><input type="radio" name="answer" value="yes" required><span data-t="yes"></span></label>
-      <label class="choice"><input type="radio" name="answer" value="no"><span data-t="decline"></span></label>
-    </fieldset>
-    <fieldset id="party" hidden disabled>
-      <legend data-t="group"></legend>
-      <label><span data-t="total"></span><select id="seats" name="seats"></select></label>
-      <div id="companions"></div>
-      <label><span data-t="kids"></span><select name="children" id="kids"></select></label>
-      <label><span data-t="food"></span><textarea rows="3" name="diet" maxlength="600"></textarea></label>
-      <label><span data-t="access"></span><textarea name="access" rows="2" maxlength="400"></textarea></label>
-    </fieldset>
-    <fieldset>
-      <legend data-t="forIsa"></legend>
-      <label><span data-t="song"></span><input id="song" name="song" maxlength="160"></label>
-      <label><span data-t="note"></span><textarea name="note" rows="4" maxlength="1000"></textarea></label>
-    </fieldset>
-    <label class="choice consent"><input type="checkbox" name="consent" required><span data-t="consent"></span></label>
-    <button type="submit" class="button" id="send" data-t="confirm"></button>
-  </form>
-  <p id="feedback" role="status" tabindex="-1"></p>
-  <button id="change" class="text-button" data-t="change" hidden></button>
+<button class="button" id="replyBtn" hidden data-t="respond"></button>
+<form id="rsvp-form" hidden>
+<label><span data-t="full"></span><input name="fullName" maxlength="100" autocomplete="name" required></label>
+<label><span data-t="attend"></span><select id="status"><option value="accepted" data-t="yes"></option><option value="declined" data-t="decline"></option><option value="pending" data-t="waiting"></option></select></label>
+<label id="quantity"><span data-t="total"></span><select id="seats"></select></label>
+<label><span data-t="note"></span><textarea name="note" rows="3" maxlength="600"></textarea></label>
+<button class="button" id="send" data-t="confirm"></button></form>
+<p id="feedback" role="status"></p><a class="button" id="retry" hidden data-t="wa" target="_blank" rel="noopener"></a>
 </section>
-<footer><h2 aria-label="Isabella"><svg role="img" aria-label="Isabella" viewBox="77 -682 2779 703"><title>Isabella</title><path fill="currentColor" d="M81 0C135 -1 135 -1 162 -1C182 -1 182 -1 276 0H316L352 -25L259 -32C277 -118 341 -369 388 -542L446 -548L481 -573H447L328 -572C302 -572 285 -572 251 -573L216 -548L306 -542C287 -461 249 -309 191 -85C189 -78 182 -55 176 -32L117 -25ZM423 -83C422 -74 421 -66 421 -60C421 -16 451 13 495 13C527 13 569 1 601 -18C661 -52 696 -103 696 -153C696 -190 690 -198 633 -233C599 -255 585 -274 585 -300C585 -334 614 -364 648 -364C671 -364 689 -353 710 -325C744 -358 744 -358 757 -377C737 -401 718 -411 690 -411C617 -411 523 -325 523 -258C523 -227 539 -203 577 -176C627 -141 634 -132 634 -107C634 -71 588 -29 549 -29C527 -29 510 -41 500 -63C493 -78 491 -93 490 -128C479 -119 471 -114 467 -111C459 -106 450 -101 441 -95C440 -95 431 -88 423 -83ZM1192 -131C1119 -81 1102 -71 1092 -71C1085 -71 1080 -79 1080 -91C1080 -118 1103 -223 1140 -360C1151 -376 1153 -378 1169 -396C1121 -407 1087 -411 1043 -411C1002 -411 982 -407 957 -391C921 -370 879 -339 866 -325C828 -283 787 -148 787 -67C787 -19 803 13 828 13C850 13 883 -7 1008 -97C997 -46 993 -21 993 -8C993 6 999 13 1009 13C1022 13 1030 9 1101 -38C1135 -61 1154 -74 1191 -101ZM1016 -138C981 -112 963 -99 962 -98C929 -77 903 -64 890 -64C873 -64 864 -82 864 -114C864 -165 879 -231 905 -289C929 -344 951 -365 985 -365C1003 -365 1037 -360 1070 -352C1050 -280 1043 -253 1042 -248C1036 -223 1031 -198 1025 -172C1024 -167 1021 -155 1016 -138ZM1217 17 1249 -10C1277 1 1298 5 1317 5C1343 5 1349 2 1411 -37C1456 -62 1456 -62 1462 -66C1489 -83 1508 -104 1523 -131C1555 -189 1579 -276 1579 -335C1579 -381 1556 -411 1520 -411C1486 -411 1459 -396 1359 -325C1367 -360 1367 -360 1378 -410C1398 -509 1400 -515 1420 -560C1439 -603 1458 -616 1504 -616H1545L1586 -674C1566 -676 1553 -677 1542 -677C1505 -677 1487 -667 1403 -597C1335 -542 1335 -542 1300 -387C1281 -304 1263 -227 1243 -139C1225 -60 1223 -51 1207 13ZM1349 -284C1406 -326 1441 -344 1464 -344C1484 -344 1497 -326 1497 -295C1497 -255 1485 -195 1468 -152C1441 -85 1406 -52 1362 -52C1342 -52 1323 -57 1296 -71ZM1920 -137C1840 -69 1797 -44 1759 -44C1733 -44 1713 -61 1706 -87C1702 -103 1701 -114 1701 -143C1747 -172 1775 -192 1834 -236C1889 -277 1909 -310 1909 -355C1909 -390 1888 -411 1852 -411C1830 -411 1815 -406 1791 -393C1753 -371 1719 -344 1699 -320C1661 -274 1627 -164 1627 -83C1627 -24 1658 13 1709 13C1768 13 1844 -31 1919 -108ZM1704 -179C1721 -287 1766 -369 1810 -369C1826 -369 1837 -353 1837 -328C1837 -278 1808 -246 1704 -179ZM2187 -129C2166 -117 2166 -117 2123 -90C2094 -72 2077 -64 2066 -64C2056 -64 2048 -76 2048 -90V-99V-108C2048 -126 2093 -320 2130 -461C2169 -609 2178 -626 2222 -626C2237 -626 2247 -625 2271 -619L2314 -672C2293 -677 2283 -678 2269 -678C2229 -678 2198 -663 2149 -619C2105 -580 2094 -564 2081 -528C2073 -504 2051 -423 2041 -379L1969 -66C1968 -60 1967 -54 1967 -48C1967 -17 1984 13 2000 13H2006H2009C2015 16 2047 -6 2187 -107ZM2427 -129C2406 -117 2406 -117 2363 -90C2334 -72 2317 -64 2306 -64C2296 -64 2288 -76 2288 -90V-99V-108C2288 -126 2333 -320 2370 -461C2409 -609 2418 -626 2462 -626C2477 -626 2487 -625 2511 -619L2554 -672C2533 -677 2523 -678 2509 -678C2469 -678 2438 -663 2389 -619C2345 -580 2334 -564 2321 -528C2313 -504 2291 -423 2281 -379L2209 -66C2208 -60 2207 -54 2207 -48C2207 -17 2224 13 2240 13H2246H2249C2255 16 2287 -6 2427 -107ZM2852 -131C2779 -81 2762 -71 2752 -71C2745 -71 2740 -79 2740 -91C2740 -118 2763 -223 2800 -360C2811 -376 2813 -378 2829 -396C2781 -407 2747 -411 2703 -411C2662 -411 2642 -407 2617 -391C2581 -370 2539 -339 2526 -325C2488 -283 2447 -148 2447 -67C2447 -19 2463 13 2488 13C2510 13 2543 -7 2668 -97C2657 -46 2653 -21 2653 -8C2653 6 2659 13 2669 13C2682 13 2690 9 2761 -38C2795 -61 2814 -74 2851 -101ZM2676 -138C2641 -112 2623 -99 2622 -98C2589 -77 2563 -64 2550 -64C2533 -64 2524 -82 2524 -114C2524 -165 2539 -231 2565 -289C2589 -344 2611 -365 2645 -365C2663 -365 2697 -360 2730 -352C2710 -280 2703 -253 2702 -248C2696 -223 2691 -198 2685 -172C2684 -167 2681 -155 2676 -138Z"/></svg></h2><p data-t="thanks">Gracias por ser parte de mi historia.</p><a class="back" href="#main" data-t="top"></a><small>Bauttech · Soluciones Tecnológicas</small></footer></main><script>(async function(){const $=s=>document.querySelector(s), audio=$('#audio');
+<footer><h2 aria-label="Isabella"><svg role="img" aria-label="Isabella" viewBox="77 -682 2779 703"><title>Isabella</title><path fill="currentColor" d="M81 0C135 -1 135 -1 162 -1C182 -1 182 -1 276 0H316L352 -25L259 -32C277 -118 341 -369 388 -542L446 -548L481 -573H447L328 -572C302 -572 285 -572 251 -573L216 -548L306 -542C287 -461 249 -309 191 -85C189 -78 182 -55 176 -32L117 -25ZM423 -83C422 -74 421 -66 421 -60C421 -16 451 13 495 13C527 13 569 1 601 -18C661 -52 696 -103 696 -153C696 -190 690 -198 633 -233C599 -255 585 -274 585 -300C585 -334 614 -364 648 -364C671 -364 689 -353 710 -325C744 -358 744 -358 757 -377C737 -401 718 -411 690 -411C617 -411 523 -325 523 -258C523 -227 539 -203 577 -176C627 -141 634 -132 634 -107C634 -71 588 -29 549 -29C527 -29 510 -41 500 -63C493 -78 491 -93 490 -128C479 -119 471 -114 467 -111C459 -106 450 -101 441 -95C440 -95 431 -88 423 -83ZM1192 -131C1119 -81 1102 -71 1092 -71C1085 -71 1080 -79 1080 -91C1080 -118 1103 -223 1140 -360C1151 -376 1153 -378 1169 -396C1121 -407 1087 -411 1043 -411C1002 -411 982 -407 957 -391C921 -370 879 -339 866 -325C828 -283 787 -148 787 -67C787 -19 803 13 828 13C850 13 883 -7 1008 -97C997 -46 993 -21 993 -8C993 6 999 13 1009 13C1022 13 1030 9 1101 -38C1135 -61 1154 -74 1191 -101ZM1016 -138C981 -112 963 -99 962 -98C929 -77 903 -64 890 -64C873 -64 864 -82 864 -114C864 -165 879 -231 905 -289C929 -344 951 -365 985 -365C1003 -365 1037 -360 1070 -352C1050 -280 1043 -253 1042 -248C1036 -223 1031 -198 1025 -172C1024 -167 1021 -155 1016 -138ZM1217 17 1249 -10C1277 1 1298 5 1317 5C1343 5 1349 2 1411 -37C1456 -62 1456 -62 1462 -66C1489 -83 1508 -104 1523 -131C1555 -189 1579 -276 1579 -335C1579 -381 1556 -411 1520 -411C1486 -411 1459 -396 1359 -325C1367 -360 1367 -360 1378 -410C1398 -509 1400 -515 1420 -560C1439 -603 1458 -616 1504 -616H1545L1586 -674C1566 -676 1553 -677 1542 -677C1505 -677 1487 -667 1403 -597C1335 -542 1335 -542 1300 -387C1281 -304 1263 -227 1243 -139C1225 -60 1223 -51 1207 13ZM1349 -284C1406 -326 1441 -344 1464 -344C1484 -344 1497 -326 1497 -295C1497 -255 1485 -195 1468 -152C1441 -85 1406 -52 1362 -52C1342 -52 1323 -57 1296 -71ZM1920 -137C1840 -69 1797 -44 1759 -44C1733 -44 1713 -61 1706 -87C1702 -103 1701 -114 1701 -143C1747 -172 1775 -192 1834 -236C1889 -277 1909 -310 1909 -355C1909 -390 1888 -411 1852 -411C1830 -411 1815 -406 1791 -393C1753 -371 1719 -344 1699 -320C1661 -274 1627 -164 1627 -83C1627 -24 1658 13 1709 13C1768 13 1844 -31 1919 -108ZM1704 -179C1721 -287 1766 -369 1810 -369C1826 -369 1837 -353 1837 -328C1837 -278 1808 -246 1704 -179ZM2187 -129C2166 -117 2166 -117 2123 -90C2094 -72 2077 -64 2066 -64C2056 -64 2048 -76 2048 -90V-99V-108C2048 -126 2093 -320 2130 -461C2169 -609 2178 -626 2222 -626C2237 -626 2247 -625 2271 -619L2314 -672C2293 -677 2283 -678 2269 -678C2229 -678 2198 -663 2149 -619C2105 -580 2094 -564 2081 -528C2073 -504 2051 -423 2041 -379L1969 -66C1968 -60 1967 -54 1967 -48C1967 -17 1984 13 2000 13H2006H2009C2015 16 2047 -6 2187 -107ZM2427 -129C2406 -117 2406 -117 2363 -90C2334 -72 2317 -64 2306 -64C2296 -64 2288 -76 2288 -90V-99V-108C2288 -126 2333 -320 2370 -461C2409 -609 2418 -626 2462 -626C2477 -626 2487 -625 2511 -619L2554 -672C2533 -677 2523 -678 2509 -678C2469 -678 2438 -663 2389 -619C2345 -580 2334 -564 2321 -528C2313 -504 2291 -423 2281 -379L2209 -66C2208 -60 2207 -54 2207 -48C2207 -17 2224 13 2240 13H2246H2249C2255 16 2287 -6 2427 -107ZM2852 -131C2779 -81 2762 -71 2752 -71C2745 -71 2740 -79 2740 -91C2740 -118 2763 -223 2800 -360C2811 -376 2813 -378 2829 -396C2781 -407 2747 -411 2703 -411C2662 -411 2642 -407 2617 -391C2581 -370 2539 -339 2526 -325C2488 -283 2447 -148 2447 -67C2447 -19 2463 13 2488 13C2510 13 2543 -7 2668 -97C2657 -46 2653 -21 2653 -8C2653 6 2659 13 2669 13C2682 13 2690 9 2761 -38C2795 -61 2814 -74 2851 -101ZM2676 -138C2641 -112 2623 -99 2622 -98C2589 -77 2563 -64 2550 -64C2533 -64 2524 -82 2524 -114C2524 -165 2539 -231 2565 -289C2589 -344 2611 -365 2645 -365C2663 -365 2697 -360 2730 -352C2710 -280 2703 -253 2702 -248C2696 -223 2691 -198 2685 -172C2684 -167 2681 -155 2676 -138Z"/></svg></h2><p data-t="thanks">Gracias por ser parte de mi historia.</p><a class="back" href="#main" data-t="top"></a></footer>
+<section class="brand">
+<p class="made" data-t="made"></p><div class="monogram">BS</div><strong>BAUTTECH SOLUCIONES</strong><small>TECNOLOGÍAS</small>
+<button id="want" aria-expanded="false" data-t="want"></button>
+<form id="lead" hidden>
+<label><span data-t="full"></span><input name="fullName" maxlength="100" required autocomplete="name"></label>
+<label><span data-t="phone"></span><input name="phone" type="tel" required maxlength="35" autocomplete="tel"></label>
+<label><span data-t="email"></span><input name="email" type="email" maxlength="180"></label>
+<label><span data-t="kind"></span><input name="kind" maxlength="100" required></label>
+<label><span data-t="when"></span><input name="date" type="date"></label>
+<label><span data-t="request"></span><textarea name="message" maxlength="600" rows="3"></textarea></label>
+<label class="choice"><input type="checkbox" required name="ok"><span data-t="permission"></span></label>
+<button class="button" data-t="quote"></button></form>
+<p id="notice" role="status"></p>
+<div class="social"><a id="business" href="https://wa.me/59177952882" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/bauttechsoluciones/" target="_blank" rel="noopener">Instagram</a></div>
+<small>© Bauttech Soluciones Tecnológicas</small></section></main><script>(async()=>{const $=s=>document.querySelector(s), audio=$('#audio');
 const translations={
 es:{open:'Toca para abrir',skip:'Omitir animación',xv:'MIS XV AÑOS',date:'6 DE FEBRERO DE 2027',blessing:'Con la bendición y el amor de mis padres',moment:'Un momento inolvidable',message:'Quiero compartir contigo la alegría de celebrar mis quince años, una noche llena de sueños, amor y recuerdos que guardaré para siempre.',countdown:'La cuenta regresiva',event:'La celebración',day:'SÁBADO, 6 DE FEBRERO DE 2027',time:'16:00 · Hora local',map:'Cómo llegar',gallery:'Galería',galleryEmpty:'Próximamente',dress:'Código de vestimenta',pending:'Falta definir',rsvp:'Confirma tu asistencia',deadline:'Fecha límite: 23 de enero de 2027',seats:'Número de asistentes',confirm:'Guardar respuesta',preview:'Vista previa. Los pases se mostrarán al ingresar con tu enlace personalizado.',thanks:'Gracias por ser parte de mi historia.',units:['Días','Horas','Min','Seg'],reserved:'Pases reservados',decline:'No asistiré',saved:'¡Respuesta guardada!',missing:'Esta invitación no está disponible.',closed:'Confirmaciones cerradas.',error:'No se pudo guardar. Intenta nuevamente.'},
 en:{open:'Tap to open',skip:'Skip animation',xv:'MY QUINCEAÑERA',date:'FEBRUARY 6, 2027',blessing:'With the blessing and love of my parents',moment:'An unforgettable moment',message:'I want to share the joy of celebrating my fifteenth birthday with you, a night full of dreams, love and memories I will cherish forever.',countdown:'The countdown',event:'The celebration',day:'SATURDAY, FEBRUARY 6, 2027',time:'4:00 PM · Local time',map:'Get directions',gallery:'Gallery',galleryEmpty:'Coming soon',dress:'Dress code',pending:'To be determined',rsvp:'RSVP',deadline:'Please reply by January 23, 2027',seats:'Number of guests attending',confirm:'Save response',preview:'Preview. Your reserved seats appear when you open your personal invitation link.',thanks:'Thank you for being part of my story.',units:['Days','Hours','Min','Sec'],reserved:'Reserved seats',decline:'I cannot attend',saved:'Your response has been saved!',missing:'This invitation is unavailable.',closed:'RSVP is closed.',error:'Unable to save. Please try again.'}};
@@ -542,75 +540,58 @@ $('#copy').onclick = async () => {
     $('#copied').textContent = tr('copied');
   } catch { window.prompt(tr('copy'),address); }
 };
-function updateParty() {
-  const attending = form.elements.answer.value === 'yes';
-  $('#party').disabled = $('#party').hidden = !attending;
-  const count = Number($('#seats').value);
-  const kids = $('#kids');
-  const selected = Math.min(Number(kids.value),count);
-  kids.replaceChildren(...Array.from({length:count+1},(_,i)=>new Option(i,i)));
-  kids.value=String(selected);
-  const group = $('#companions');
-  while (group.children.length < count-1) {
-    const label = document.createElement('label');
-    const field = document.createElement('input');
-    field.required=true;
-    field.maxLength=100;
-    field.pattern='.*\\S.*';
-    field.autocomplete='off';
-    label.append(document.createElement('span'),field);
-    group.append(label);
-  }
-  [...group.children].forEach((label,i)=>{
-    label.hidden=label.lastChild.disabled=i>=count-1;
-    label.firstChild.textContent=tr('companion')+' '+(i+1)+' *';
-  });
+for(const [key,pair] of Object.entries({
+  respond:['Confirmar asistencia','RSVP'],waiting:['Pendiente','Pending'],done:['Confirmado','Confirmed'],absent:['No asistirá','Not attending'],
+  wa:['Abrir mensaje en WhatsApp','Open WhatsApp message'],made:['Hecho con cariño para celebrar tus quince años','Made with love to celebrate your quinceañera'],
+  want:['¿Quieres la tuya?','Want your own invitation?'],kind:['Tipo de evento *','Event type *'],request:['Cuéntanos tu idea','Tell us about your event'],
+  permission:['Autorizo a Bauttech a contactarme sobre mi solicitud.','I agree to be contacted by Bauttech about my request.'],
+  quote:['Solicitar información','Request information'],received:['Solicitud registrada. Gracias por elegir Bauttech.','Request received. Thank you for choosing Bauttech.'],
+  local:['Sábado 6 · 16:00 en Woodbridge, Virginia','Saturday the 6th · 4:00 PM in Woodbridge, Virginia'],
+  a3:['Abre de nuevo tu enlace y pulsa Modificar respuesta.','Reopen your link and choose Change response.']
+})){translations.es[key]=pair[0];translations.en[key]=pair[1];}
+function startForm(){
+  if(!guest)return;
+  form.elements.fullName.value=guest.name;
+  $('#seats').replaceChildren(...Array.from({length:guest.passes},(_,i)=>new Option(i+1,i+1)));
+  $('#seats').value=guest.confirmed||guest.passes;
+  $('#status').value=guest.status==='declined'?'declined':'accepted';
 }
-form.onchange=updateParty;
-function renderGuest() {
-  const guestBox=$('#guest');
-  guestBox.replaceChildren();
+function renderGuest(){
   $('#preview').hidden=!!code;
-  if (failed) {
-    guestBox.textContent=tr('missing');
-    return;
-  }
-  if (!guest) return;
-  if (code) {
-    const name=document.createElement('h3');
-    name.textContent=guest.name;
-    const passes=document.createElement('p');
-    passes.textContent=tr('reserved')+' · '+guest.passes;
-    guestBox.append(name,passes);
-  }
-  const closed=!!code && (guest.closed || Date.now()>=Date.parse('2027-01-24T05:00:00Z'));
-  const answered=guest.status!=='pending' && !editing;
-  form.hidden=closed || answered;
-  $('#change').hidden=closed || !answered;
-  $('#send').textContent=tr('confirm');
-  let result=feedback ? tr(feedback) : '';
-  if (answered && code) result=guest.confirmed ? tr('accepted')+' · '+guest.confirmed : tr('no');
-  $('#feedback').textContent=closed ? result+' '+tr('closed') : result;
-  $('#feedback').hidden=!$('#feedback').textContent;
-  updateParty();
+  if(failed){$('#guest').textContent=tr('missing');return;}
+  if(!guest)return;
+  const state=tr({pending:'waiting',accepted:'done',declined:'absent'}[guest.status]);
+  $('#guest').textContent=guest.name+' · '+tr('reserved')+' '+guest.passes+' · '+state+(guest.confirmed?' ('+guest.confirmed+')':'');
+  $('#replyBtn').hidden=editing||guest.closed;
+  $('#replyBtn').textContent=tr(guest.status==='pending'?'respond':'change');
+  form.hidden=!editing||guest.closed;
+  $('#quantity').hidden=$('#status').value!=='accepted';
+  $('#feedback').textContent=guest.closed?tr('closed'):feedback?tr(feedback):'';
 }
-function startForm() {
-  if (!guest) return;
-  const select=$('#seats');
-  select.replaceChildren(...Array.from({length:guest.passes},(_,i)=>new Option(i+1,i+1)));
-  select.value=String(guest.confirmed || 1);
-}
-$('#change').onclick=()=>{
-  editing=true;
-  feedback='';
-  renderGuest();
-  form.elements.fullName.focus();
+$('#status').onchange=renderGuest;
+$('#replyBtn').onclick=()=>{editing=true;feedback='';$('#retry').hidden=true;renderGuest();};
+$('#want').onclick=()=>{
+  const lead=$('#lead');
+  lead.hidden=!lead.hidden;
+  $('#want').setAttribute('aria-expanded',String(!lead.hidden));
+  if(!lead.hidden)lead.elements.fullName.focus();
 };
-$('.music-note a').onclick=event=>{
+$('#lead').onsubmit=async event=>{
   event.preventDefault();
-  if (!$('#change').hidden) $('#change').click();
-  if (!form.hidden) $('#song').focus();
-  else $('#confirm').scrollIntoView();
+  const lead=event.target;
+  const data=Object.fromEntries(new FormData(lead));
+  const link='https://wa.me/59177952882?text='+encodeURIComponent(['Bauttech',data.fullName,data.phone,data.email,data.kind,data.date,data.message].filter(Boolean).join('\n'));
+  $('#business').href=link;
+  if(offlinePreview){location.href=link;return;}
+  const button=lead.querySelector('button');
+  button.disabled=true;
+  try{
+    const result=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!result.ok)throw Error();
+    $('#notice').textContent=tr('received');
+    lead.reset();$('#want').click();
+  }catch{$('#notice').textContent=tr('error');}
+  finally{button.disabled=false;}
 };
 function setLang(value) {
   lang=value;
@@ -680,45 +661,26 @@ for (let index = 0; index < 72; index++) {
   spark.style.setProperty('--flight', (2.9 + Math.random() * 1.3) + 's');
   glints.append(spark);
 }
-form.onsubmit = async event => {
+form.onsubmit=async event=>{
   event.preventDefault();
-  const values = new FormData(form);
-  const confirmed = values.get('answer') === 'yes' ? Number(values.get('seats')) : 0;
-  const fields = ['fullName','phone','email','channel','diet','access','song','note'];
-  const details = Object.fromEntries(fields.map(key=>[key,String(values.get(key)||'').trim()]));
-  details.children = Number(values.get('children')||0);
-  details.names = confirmed ? [...document.querySelectorAll('#companions input:not(:disabled)')].map(input=>input.value.trim()) : [];
-  details.consent = values.has('consent');
-  const digits=details.phone.replace(/\D/g,'');
-  if(!details.fullName || digits.length<7 || digits.length>15 || !/^[+0-9(). -]+$/.test(details.phone) || details.names.some(n=>!n)) {
-    feedback='invalid';
-    renderGuest();
-    $('#feedback').focus();
-    return;
-  }
+  const status=$('#status').value;
+  const confirmed=status==='accepted'?Number($('#seats').value):0;
+  const fullName=form.elements.fullName.value.trim();
+  const note=form.elements.note.value.trim();
+  if(!fullName)return;
   $('#send').disabled=true;
-  try {
-    if (code) {
-      const res=await fetch('/api/invite/'+encodeURIComponent(code),{
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({confirmed,details})
-      });
-      if(res.status===409) guest.closed=true;
-      if(!res.ok) throw new Error();
-      guest=await res.json();
-      feedback='';
-    } else {
-      guest.confirmed=confirmed;
-      guest.status=confirmed?'accepted':'declined';
-      feedback='demo';
-    }
-    editing=false;
-  } catch { feedback=guest.closed?'':'error'; }
-  finally {
-    $('#send').disabled=false;
-    renderGuest();
-    $('#feedback').focus();
-  }
+  try{
+    const result=await fetch('/api/invite/'+encodeURIComponent(code),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,confirmed,details:{fullName,note}})});
+    if(result.status===409)guest.closed=true;
+    if(!result.ok)throw Error();
+    guest=await result.json();
+    editing=false;feedback='saved';renderGuest();
+    const text=['Isabella XV · '+guest.name,fullName,tr({accepted:'done',declined:'absent',pending:'waiting'}[status]),tr('seats')+': '+confirmed,note].filter(Boolean).join('\n');
+    $('#retry').href='https://wa.me/12029576550?text='+encodeURIComponent(text);
+    $('#retry').hidden=false;
+    location.href=$('#retry').href;
+  }catch{feedback='error';renderGuest();}
+  finally{$('#send').disabled=false;}
 };
 function albumLabels() {
   $('#prev').setAttribute('aria-label',tr('previous'));
@@ -787,7 +749,7 @@ if (code) {
     guest=await res.json();
     lang=guest.lang;
   } catch { failed=true; }
-} else { $('.music-note a').hidden=true; }
+}
 startForm();
 setLang(lang);
 setInterval(count,1000);

@@ -19,24 +19,9 @@ function valid(b){return typeof b.name==='string'&&b.name.trim().length>0&&b.nam
 function publicInvite({name,passes,lang,status,confirmed},closed) {
   return {name,passes,lang,status,confirmed,closed};
 }
-function cleanResponse(d,count) {
-  const clean = (value,limit,required=false) => {
-    if(typeof value!=='string' || value.length>limit || (required && !value.trim())) throw Error('Invalid field');
-    return value.trim();
-  };
-  if(d.consent!==true || !['WhatsApp','SMS','Call'].includes(d.channel)) throw Error('Missing consent or contact method');
-  const phone=clean(d.phone,35,true);
-  const email=clean(d.email,200);
-  if(!/^[+0-9(). -]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g,''))) throw Error('Invalid phone');
-  if(email && !/^[^\s@]+@[^\s@]+$/.test(email)) throw Error('Invalid email');
-  if(!Array.isArray(d.names) || d.names.length!==Math.max(0,count-1)) throw Error('Invalid names');
-  if(!Number.isInteger(d.children) || d.children<0 || d.children>count) throw Error('Invalid children');
-  return JSON.stringify({
-    fullName:clean(d.fullName,100,true),phone,email,channel:d.channel,
-    names:d.names.map(n=>clean(n,100,true)),children:d.children,
-    diet:count?clean(d.diet,600):'',access:count?clean(d.access,400):'',
-    song:clean(d.song,160),note:clean(d.note,1000),consent:true
-  });
+function clean(value,max,required=false){
+  if(typeof value!=='string'||value.length>max||(required&&!value.trim()))throw Error();
+  return value.trim();
 }
 const compareAndSave = "if redis.call('HGET',KEYS[1],ARGV[1])~=ARGV[2] then return 0 end return redis.call('HSET',KEYS[1],ARGV[1],ARGV[3])+1";
 export default async function handler(req,res){
@@ -95,8 +80,21 @@ export default async function handler(req,res){
       setSession('',0);
       return send(200,{ok:true});
     }
+    if(path==='leads' && method==='POST'){
+      let lead;
+      try{
+        if(b.ok!=='on'||!/^\d{7,15}$/.test(b.phone.replace(/\D/g,'')))throw Error();
+        lead={fullName:clean(b.fullName,100,true),phone:clean(b.phone,35,true),email:clean(b.email,180),kind:clean(b.kind,100,true),date:clean(b.date,10),message:clean(b.message,600),created:new Date().toISOString()};
+      }catch{return error(400,'Datos inválidos');}
+      await redis('LPUSH',prefix+'leads',JSON.stringify(lead));
+      return send(201,{ok:true});
+    }
     const admin=path.startsWith('admin/');
     if(admin && (!cookie || await redis('GET',session)!=='admin'))return error(401,'Inicia sesión');
+    if(path==='admin/leads' && method==='GET'){
+      const list=await redis('LRANGE',prefix+'leads',0,-1);
+      return send(200,list.map(item=>JSON.parse(item)));
+    }
     if(path==='admin/invites'){
       if(method==='GET'){
         const rows=await redis('HVALS',invites);
@@ -127,9 +125,11 @@ export default async function handler(req,res){
     else if(!admin && method==='POST'){
       if(Date.now()>=deadline)return error(409,'Plazo vencido');
       if(!Number.isInteger(b.confirmed)||b.confirmed<0||b.confirmed>row.passes)return error(400,'Pases inválidos');
-      try{row.response=cleanResponse(b.details,b.confirmed);}catch{return error(400,'Revisa el formulario');}
+      const status=b.status??(b.confirmed?'accepted':'declined');
+      if(!['pending','declined','accepted'].includes(status)||(status==='accepted')!==(b.confirmed>0))return error(400,'Estado inválido');
+      try{row.response=JSON.stringify({fullName:clean(b.details.fullName,100,true),note:clean(b.details.note,600)});}catch{return error(400,'Revisa el formulario');}
       row.confirmed=b.confirmed;
-      row.status=b.confirmed?'accepted':'declined';
+      row.status=status;
       row.updated=new Date().toISOString();
     }else return error(405,'Método inválido');
     if(!await redis('EVAL',compareAndSave,1,invites,code,raw,JSON.stringify(row)))return error(412,'Los datos cambiaron. Actualiza la página.');

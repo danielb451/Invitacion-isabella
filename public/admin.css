@@ -35,3 +35,7 @@ button{background:#773c4b;min-height:42px}button.danger{background:#fff1ed;color
 .list-head,.intro{flex-wrap:wrap}.intro>div,.list-head h3{flex:1}
 table{white-space:normal}td:last-child{min-width:215px}td{overflow-wrap:anywhere}
 @media(max-width:650px){.stats{gap:8px}.stats div{padding:13px}main{padding:0 12px}.list-head>*{width:100%}.intro{display:grid;grid-template-columns:1fr 1fr}.intro>div{grid-column:1/-1}#create button{width:100%}td:last-child{min-width:0}#login form{grid-template-columns:minmax(0,1fr)}}
+#tabLeads{position:fixed;right:0;top:43%;writing-mode:vertical-rl;z-index:5;background:#f3e5da;color:#785452;font-size:12px;padding:12px 7px;border-radius:12px 0 0 12px;border:1px solid #d7b998}
+#drawer{margin:0 0 0 auto;max-height:100dvh;height:100dvh;width:min(425px,96vw);border:0;border-radius:0;background:#fcf6ef;color:#643d3e;overflow-wrap:anywhere}
+#drawer h2{font-size:26px;margin:20px 0}#entries article{padding:15px 18px;background:white;border-radius:15px;margin:12px 0;border:1px solid #ecd9c4}
+#entries p{margin:6px 0;white-space:pre-wrap}#entries p:first-child{font:bold 21px Georgia}

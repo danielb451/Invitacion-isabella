@@ -64,75 +64,58 @@ $('#copy').onclick = async () => {
     $('#copied').textContent = tr('copied');
   } catch { window.prompt(tr('copy'),address); }
 };
-function updateParty() {
-  const attending = form.elements.answer.value === 'yes';
-  $('#party').disabled = $('#party').hidden = !attending;
-  const count = Number($('#seats').value);
-  const kids = $('#kids');
-  const selected = Math.min(Number(kids.value),count);
-  kids.replaceChildren(...Array.from({length:count+1},(_,i)=>new Option(i,i)));
-  kids.value=String(selected);
-  const group = $('#companions');
-  while (group.children.length < count-1) {
-    const label = document.createElement('label');
-    const field = document.createElement('input');
-    field.required=true;
-    field.maxLength=100;
-    field.pattern='.*\\S.*';
-    field.autocomplete='off';
-    label.append(document.createElement('span'),field);
-    group.append(label);
-  }
-  [...group.children].forEach((label,i)=>{
-    label.hidden=label.lastChild.disabled=i>=count-1;
-    label.firstChild.textContent=tr('companion')+' '+(i+1)+' *';
-  });
+for(const [key,pair] of Object.entries({
+  respond:['Confirmar asistencia','RSVP'],waiting:['Pendiente','Pending'],done:['Confirmado','Confirmed'],absent:['No asistirá','Not attending'],
+  wa:['Abrir mensaje en WhatsApp','Open WhatsApp message'],made:['Hecho con cariño para celebrar tus quince años','Made with love to celebrate your quinceañera'],
+  want:['¿Quieres la tuya?','Want your own invitation?'],kind:['Tipo de evento *','Event type *'],request:['Cuéntanos tu idea','Tell us about your event'],
+  permission:['Autorizo a Bauttech a contactarme sobre mi solicitud.','I agree to be contacted by Bauttech about my request.'],
+  quote:['Solicitar información','Request information'],received:['Solicitud registrada. Gracias por elegir Bauttech.','Request received. Thank you for choosing Bauttech.'],
+  local:['Sábado 6 · 16:00 en Woodbridge, Virginia','Saturday the 6th · 4:00 PM in Woodbridge, Virginia'],
+  a3:['Abre de nuevo tu enlace y pulsa Modificar respuesta.','Reopen your link and choose Change response.']
+})){translations.es[key]=pair[0];translations.en[key]=pair[1];}
+function startForm(){
+  if(!guest)return;
+  form.elements.fullName.value=guest.name;
+  $('#seats').replaceChildren(...Array.from({length:guest.passes},(_,i)=>new Option(i+1,i+1)));
+  $('#seats').value=guest.confirmed||guest.passes;
+  $('#status').value=guest.status==='declined'?'declined':'accepted';
 }
-form.onchange=updateParty;
-function renderGuest() {
-  const guestBox=$('#guest');
-  guestBox.replaceChildren();
+function renderGuest(){
   $('#preview').hidden=!!code;
-  if (failed) {
-    guestBox.textContent=tr('missing');
-    return;
-  }
-  if (!guest) return;
-  if (code) {
-    const name=document.createElement('h3');
-    name.textContent=guest.name;
-    const passes=document.createElement('p');
-    passes.textContent=tr('reserved')+' · '+guest.passes;
-    guestBox.append(name,passes);
-  }
-  const closed=!!code && (guest.closed || Date.now()>=Date.parse('2027-01-24T05:00:00Z'));
-  const answered=guest.status!=='pending' && !editing;
-  form.hidden=closed || answered;
-  $('#change').hidden=closed || !answered;
-  $('#send').textContent=tr('confirm');
-  let result=feedback ? tr(feedback) : '';
-  if (answered && code) result=guest.confirmed ? tr('accepted')+' · '+guest.confirmed : tr('no');
-  $('#feedback').textContent=closed ? result+' '+tr('closed') : result;
-  $('#feedback').hidden=!$('#feedback').textContent;
-  updateParty();
+  if(failed){$('#guest').textContent=tr('missing');return;}
+  if(!guest)return;
+  const state=tr({pending:'waiting',accepted:'done',declined:'absent'}[guest.status]);
+  $('#guest').textContent=guest.name+' · '+tr('reserved')+' '+guest.passes+' · '+state+(guest.confirmed?' ('+guest.confirmed+')':'');
+  $('#replyBtn').hidden=editing||guest.closed;
+  $('#replyBtn').textContent=tr(guest.status==='pending'?'respond':'change');
+  form.hidden=!editing||guest.closed;
+  $('#quantity').hidden=$('#status').value!=='accepted';
+  $('#feedback').textContent=guest.closed?tr('closed'):feedback?tr(feedback):'';
 }
-function startForm() {
-  if (!guest) return;
-  const select=$('#seats');
-  select.replaceChildren(...Array.from({length:guest.passes},(_,i)=>new Option(i+1,i+1)));
-  select.value=String(guest.confirmed || 1);
-}
-$('#change').onclick=()=>{
-  editing=true;
-  feedback='';
-  renderGuest();
-  form.elements.fullName.focus();
+$('#status').onchange=renderGuest;
+$('#replyBtn').onclick=()=>{editing=true;feedback='';$('#retry').hidden=true;renderGuest();};
+$('#want').onclick=()=>{
+  const lead=$('#lead');
+  lead.hidden=!lead.hidden;
+  $('#want').setAttribute('aria-expanded',String(!lead.hidden));
+  if(!lead.hidden)lead.elements.fullName.focus();
 };
-$('.music-note a').onclick=event=>{
+$('#lead').onsubmit=async event=>{
   event.preventDefault();
-  if (!$('#change').hidden) $('#change').click();
-  if (!form.hidden) $('#song').focus();
-  else $('#confirm').scrollIntoView();
+  const lead=event.target;
+  const data=Object.fromEntries(new FormData(lead));
+  const link='https://wa.me/59177952882?text='+encodeURIComponent(['Bauttech',data.fullName,data.phone,data.email,data.kind,data.date,data.message].filter(Boolean).join('\n'));
+  $('#business').href=link;
+  if(offlinePreview){location.href=link;return;}
+  const button=lead.querySelector('button');
+  button.disabled=true;
+  try{
+    const result=await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+    if(!result.ok)throw Error();
+    $('#notice').textContent=tr('received');
+    lead.reset();$('#want').click();
+  }catch{$('#notice').textContent=tr('error');}
+  finally{button.disabled=false;}
 };
 function setLang(value) {
   lang=value;
@@ -202,45 +185,26 @@ for (let index = 0; index < 72; index++) {
   spark.style.setProperty('--flight', (2.9 + Math.random() * 1.3) + 's');
   glints.append(spark);
 }
-form.onsubmit = async event => {
+form.onsubmit=async event=>{
   event.preventDefault();
-  const values = new FormData(form);
-  const confirmed = values.get('answer') === 'yes' ? Number(values.get('seats')) : 0;
-  const fields = ['fullName','phone','email','channel','diet','access','song','note'];
-  const details = Object.fromEntries(fields.map(key=>[key,String(values.get(key)||'').trim()]));
-  details.children = Number(values.get('children')||0);
-  details.names = confirmed ? [...document.querySelectorAll('#companions input:not(:disabled)')].map(input=>input.value.trim()) : [];
-  details.consent = values.has('consent');
-  const digits=details.phone.replace(/\D/g,'');
-  if(!details.fullName || digits.length<7 || digits.length>15 || !/^[+0-9(). -]+$/.test(details.phone) || details.names.some(n=>!n)) {
-    feedback='invalid';
-    renderGuest();
-    $('#feedback').focus();
-    return;
-  }
+  const status=$('#status').value;
+  const confirmed=status==='accepted'?Number($('#seats').value):0;
+  const fullName=form.elements.fullName.value.trim();
+  const note=form.elements.note.value.trim();
+  if(!fullName)return;
   $('#send').disabled=true;
-  try {
-    if (code) {
-      const res=await fetch('/api/invite/'+encodeURIComponent(code),{
-        method:'POST', headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({confirmed,details})
-      });
-      if(res.status===409) guest.closed=true;
-      if(!res.ok) throw new Error();
-      guest=await res.json();
-      feedback='';
-    } else {
-      guest.confirmed=confirmed;
-      guest.status=confirmed?'accepted':'declined';
-      feedback='demo';
-    }
-    editing=false;
-  } catch { feedback=guest.closed?'':'error'; }
-  finally {
-    $('#send').disabled=false;
-    renderGuest();
-    $('#feedback').focus();
-  }
+  try{
+    const result=await fetch('/api/invite/'+encodeURIComponent(code),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({status,confirmed,details:{fullName,note}})});
+    if(result.status===409)guest.closed=true;
+    if(!result.ok)throw Error();
+    guest=await result.json();
+    editing=false;feedback='saved';renderGuest();
+    const text=['Isabella XV · '+guest.name,fullName,tr({accepted:'done',declined:'absent',pending:'waiting'}[status]),tr('seats')+': '+confirmed,note].filter(Boolean).join('\n');
+    $('#retry').href='https://wa.me/12029576550?text='+encodeURIComponent(text);
+    $('#retry').hidden=false;
+    location.href=$('#retry').href;
+  }catch{feedback='error';renderGuest();}
+  finally{$('#send').disabled=false;}
 };
 function albumLabels() {
   $('#prev').setAttribute('aria-label',tr('previous'));
@@ -309,7 +273,7 @@ if (code) {
     guest=await res.json();
     lang=guest.lang;
   } catch { failed=true; }
-} else { $('.music-note a').hidden=true; }
+}
 startForm();
 setLang(lang);
 setInterval(count,1000);
