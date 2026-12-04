@@ -1,0 +1,817 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6e6d4"><meta name="description" content="Isabella · Mis XV años · 6 de febrero de 2027"><title>Isabella · XV</title><style>:root {
+  --paper: #fff5e7;
+  --ink: #52342f;
+  --gold: #896338;
+  --rose: #964e58;
+  --width: min(100vw, 490px);
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--ink); background: #e9dfd2;
+  font: 17px/1.55 Georgia, "Times New Roman", serif;
+}
+body::before, body::after {
+  content: ""; position: fixed; pointer-events: none; z-index: -1;
+  width: max(19vw, 170px); height: 57vh;
+  background: url('./public/assets/rama.webp') left bottom / contain no-repeat;
+  mix-blend-mode: multiply; opacity: .57;
+  mask-image: linear-gradient(to top, black 60%, transparent);
+}
+body::before { left: 0; bottom: 0; }
+body::after { right: 0; top: 0; transform: rotate(180deg); }
+body:has(.intro:not(.hidden)) { overflow: hidden; }
+main, .intro { width: var(--width); margin-inline: auto; }
+main { background: #fcf2e6; box-shadow: 0 14px 80px #593a2926; }
+button, select, a { font: inherit; color: inherit; touch-action: manipulation; }
+button, select { cursor: pointer; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid #74473c; outline-offset: 3px; }
+[hidden], .hidden { display: none !important; }
+.intro { position: fixed; z-index: 20; inset: 0; overflow: hidden; background: #eacac0; }
+.envelope, .stationery { height: 100svh; width: 100%; position: relative; }
+.envelope { perspective: 1050px; isolation: isolate; background: #edccbc; overflow: hidden; }
+.lining, .lower-paper, .upper-paper, .light, .glints, .open-surface { position: absolute; inset: 0; }
+.lining { background: #e2ba98; box-shadow: inset 0 -80px 160px #8b5447; }
+.lower-paper, .upper-paper { background: url('./public/assets/sobre.webp') center / 100% 100%; }
+.upper-paper {
+  clip-path: polygon(0 0,100% 0,100% 30.7%,68% 46%,67% 52.5%,63% 55.5%,56% 57.3%,48% 58%,40% 57.5%,33% 55%,31% 51%,32% 46%,0 31.4%);
+  transform-origin: center top;
+}
+
+.open-surface { width: 100%; height: 100%; border: 0; background: transparent; }
+.open-label { position: absolute; left: 10%; width: 80%; top: 65%; font-size: 21px; font-style: italic; color: #522c2d; }
+.skip, .fixed-controls button {
+  border: 1px solid #b792725c; border-radius: 40px; background: #fff6e9ed;
+  font: 600 12px/1 system-ui,sans-serif; padding: 10px 13px;
+}
+.skip { position: absolute; bottom: max(15px,env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); }
+.fixed-controls { position: fixed; top: max(12px,env(safe-area-inset-top)); right: max(12px,calc((100vw - var(--width))/2 + 12px)); display: flex; gap: 6px; z-index: 22; }
+.fixed-controls button { min-width: 38px; min-height: 38px; }
+/* Envelope: seal, slowly lifting flap, luminous centre, portrait. */
+.rays, .glints, .light { pointer-events: none; opacity: 0; }
+.rays {
+  position: absolute; inset: -26% -90% -20%;
+  background: repeating-conic-gradient(from 10deg, #fff5c200 0deg, #fff4c48a 4deg, #ffdda11f 9deg, transparent 17deg, #ffed9e77 20deg, transparent 30deg);
+  mask-image: radial-gradient(closest-side, black 9%, #0009 52%, transparent 100%);
+  filter: blur(5px); mix-blend-mode: screen;
+}
+.light {
+  background: radial-gradient(ellipse closest-side at 50% 48%, #fffef5 0%, #fff5be 22%, #ffdb82b5 48%, #ffbf5520 81%, transparent 100%);
+  transform-origin: 50% 48%; mix-blend-mode: screen;
+}
+.glints i {
+  position: absolute; left: 50%; top: 48%; width: var(--size); height: var(--size);
+  background: #fffef5; box-shadow: 0 0 5px #fff, 0 0 15px 4px #ffcf60;
+  border-radius: 50%; opacity: 0;
+}
+.glints i:nth-child(5n + 1) {
+  clip-path: polygon(50% 0,58% 40%,100% 50%,58% 59%,50% 100%,42% 59%,0 50%,42% 40%);
+  background: #fff;
+}
+.opening .glints { opacity: 1; }
+.opening .glints i { animation: scatter var(--flight) var(--delay) ease-out both; }
+.opening .upper-paper { animation: unfold 3.55s .55s cubic-bezier(.42,0,.24,1) both; }
+.opening .lower-paper {
+  clip-path: polygon(0 31.2%,32% 45.9%,31% 50.9%,33% 54.9%,40% 57.4%,48% 57.9%,56% 57.2%,63% 55.4%,67% 52.4%,68% 45.9%,100% 30.5%,100% 100%,0 100%);
+  animation: descend 3.8s 2s ease-in both;
+}
+.opening .open-surface { opacity: 0; transition: opacity .55s; }
+.opening .light { animation: glow 7.9s ease-in-out both; }
+.opening .rays { animation: shine 7.5s .25s ease-in-out both; }
+.opening { animation: dissolve 3.1s 4.9s both; pointer-events: none; }
+.opening .skip { pointer-events: auto; }
+@keyframes unfold {
+  0% { transform: rotateX(0); }
+  40% { filter: brightness(1.16); }
+  100% { transform: rotateX(155deg); opacity: 0; }
+}
+@keyframes descend { to { transform: translateY(110%); } }
+@keyframes scatter {
+  0% { opacity: 0; transform: scale(.15); }
+  22% { opacity: 1; }
+  55% { opacity: .76; }
+  72% { opacity: 1; }
+  100% { left: calc(50% + var(--x)); top: calc(48% + var(--y)); opacity: 0; transform: scale(.32) rotate(100deg); }
+}
+@keyframes glow {
+  0% { opacity: 0; transform: scale(.09); }
+  13% { opacity: .85; transform: scale(.33); }
+  39% { opacity: 1; transform: scale(1.05); }
+  66% { opacity: 1; transform: scale(2.55); }
+  100% { opacity: .88; transform: scale(3); }
+}
+@keyframes shine {
+  0% { opacity: 0; transform: scale(.2) rotate(-9deg); }
+  42%, 73% { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.32) rotate(27deg); }
+}
+@keyframes dissolve { to { opacity: 0; } }
+.hero { position: relative; }
+.stationery {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  background: #fff6ec url('./public/assets/isabella.webp') center / cover;
+  overflow: hidden;
+  container-type: inline-size;
+}
+#brisa { display: block; width: 100%; height: 100%; object-fit: cover; }
+.inscription {
+  position: absolute;
+  inset: 13% 10% auto;
+  text-align: center;
+  color: #743e45;
+}
+.inscription .eyebrow { font-size: 3.3cqw; letter-spacing: .28em; }
+.inscription .date { font-size: 3.1cqw; letter-spacing: .12em; }
+.opened .inscription > * { animation: lettering 1.25s both; }
+.opened .inscription h1 { animation-delay: .28s; }
+.opened .inscription .date { animation-delay: .68s; }
+@keyframes lettering { from { opacity: 0; transform: translateY(8px); } to { opacity:1; transform:none; } }
+body:not(.opened) .inscription { opacity:0; }
+.eyebrow,.date { font-size: clamp(10px,2.9vw,13px); font-weight: 500; letter-spacing: .19em; }
+h1,h2,h3,p { margin: 0; }
+h1,h2 { font-weight: normal; }
+h1 { margin: 2.6cqw auto 3cqw; width: 74%; color: #753b45; }
+h1 svg { display: block; width: 100%; max-height: 19cqw; }
+.scroll {
+  position: absolute; bottom: 3%; left: 50%; transform: translateX(-50%);
+  display: grid; place-content: center; width: 38px; height: 38px;
+  border-radius: 50%; background: #fff7ebd9; color: #753b45;
+  text-decoration: none; font-size: 25px; padding-bottom: 8px;
+}
+/* The floral layers stay at the margins as the bilingual text grows. */
+main { container-type: inline-size; }
+.section, footer {
+  position: relative; isolation: isolate; overflow: hidden; text-align: center;
+  padding: 13cqw 10cqw; background: #fff9f2; overflow-wrap: anywhere;
+}
+.section::before, .section::after, footer::before, footer::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  background-repeat: no-repeat; background-size: 100% auto; mix-blend-mode: multiply;
+}
+.section p { margin: 14px auto; }
+h2 {
+  font-size: clamp(30px, 8.6cqw, 43px); line-height: 1.1;
+  font-style: italic; color: #80434a; letter-spacing: -.035em; text-wrap: balance;
+}
+h3 { font-weight: 400; font-size: 25px; line-height: 1.25; }
+#details { padding: 32cqw 13cqw 14cqw; }
+#details::before, .rsvp::before {
+  inset: 0 0 auto; height: 75cqw; background-image: url('./public/assets/cerezo.webp');
+  mask-image: linear-gradient(black 60%, transparent);
+}
+#details h2 { max-width: 64cqw; margin: 0 auto 23px; }
+.family { padding-top: 22px; font-style: italic; font-size: 16px; }
+.family::before { content: ""; display: block; margin: 0 auto 24px; width: 30%; border-top: 1px solid #bb8e51; }
+.parents { font-size: clamp(22px,6cqw,28px); line-height: 1.3; color: #83434b; }
+.parents i { display: block; color: var(--gold); font-size: 19px; }
+.clock { padding: 13cqw 7cqw 42cqw; background: #fff1eb; }
+.clock::after, footer::after {
+  inset: auto 0 0; height: 74cqw; background-image: url('./public/assets/jardin.webp');
+  background-position: center bottom; mask-image: linear-gradient(transparent, black 38%);
+}
+.countdown { display: flex; margin: 24px auto 0; justify-content: center; }
+.countdown div { flex: 1; display: grid; border-inline-start: 1px solid #bc907d; }
+.countdown div:first-child { border: 0; }
+.countdown b { font-size: 8.5cqw; color: #764249; line-height: 1.2; font-weight: 400; font-variant-numeric: tabular-nums; }
+.countdown small { font: 10px/1.8 system-ui; text-transform: uppercase; letter-spacing: .11em; }
+.venue { padding: 6cqw; background: #f9eee1; }
+.venue::before, .venue::after, .album::before, .album::after, .rsvp::after {
+  width: 73cqw; height: 43cqw; background-image: url('./public/assets/rosas.webp');
+  mask-image: linear-gradient(black 60%, transparent);
+}
+.venue::before, .album::before { top: 0; right: 0; }
+.venue::after, .album::after, .rsvp::after { bottom: 0; left: 0; transform: rotate(180deg); }
+.venue-inner { padding: 27cqw 7cqw 26cqw; border: 3px double #b9955a; border-radius: 45cqw 45cqw 3px 3px; }
+.venue h3 { margin: 24px auto 0; max-width: 280px; font-style: italic; color: #82404b; }
+.venue .eyebrow { margin-top: 22px; letter-spacing: .12em; }
+.button {
+  display: inline-block; padding: 13px 25px; border: 1px solid #ffdfa6;
+  background: #803d48; color: #fff9ed; text-decoration: none; border-radius: 40px;
+  box-shadow: 0 0 0 2px #803d48, 0 5px 14px #653e3420;
+}
+.album { padding: 23cqw 9cqw 25cqw; }
+.album::before, .album::after { transform: scaleX(-1); left: 0; right: auto; }
+.album::after { left: auto; right: 0; transform: scaleY(-1); }
+.gallery { margin-top: 22px; padding: 6px; border: 1px solid #bf995b; border-radius: 46cqw 46cqw 4px 4px; overflow: hidden; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: inherit; }
+.empty-gallery {
+  min-height: 59cqw; display: grid; align-content: center; padding-bottom: 12cqw;
+  background: #fff8f1 url('./public/assets/jardin.webp') center bottom / 100% auto no-repeat;
+  border-radius: inherit; font-size: 21px; font-style: italic;
+}
+.empty-gallery p { margin: 0 auto; }
+.blush {
+  min-height: 100cqw; display: grid; align-content: center;
+  padding: 23cqw 19cqw; background: #fff7ed url('./public/assets/corona.webp') center / 100% 100% no-repeat;
+}
+.blush p { font-style: italic; margin-bottom: 0; }
+.rsvp { background: #fff1ec; padding: 34cqw 13cqw 30cqw; }
+.rsvp::before { transform: scaleX(-1); }
+.rsvp h2 { max-width: 61cqw; margin: 0 auto 22px; }
+.rsvp select { display: block; margin: 12px auto 22px; padding: 10px 21px; background: #fff7eb; border: 1px solid #b18c72; border-radius: 8px; }
+#guest h3 { font-style: italic; color: #763d48; margin-top: 24px; }
+#preview { font-size: 15px; }
+footer { padding: 18cqw 10cqw 43cqw; }
+footer svg { width: 61%; display: block; margin: auto; }
+footer small { font: 11px system-ui; letter-spacing: .04em; }
+footer p { margin: 16px 0 20px; font-style: italic; }
+.reveal { opacity:0; transform:translateY(15px); transition:opacity .75s,transform .75s; }
+.reveal.visible { opacity:1; transform:none; }
+@media (max-height:560px) { .envelope { height:100dvh; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important; } .reveal {opacity:1;transform:none;} }
+/* A single warm paper tone throughout the scrolling invitation. */
+:root { --paper: #f7e8d5; --ink: #54342d; }
+body { background-color: #ead9c4; }
+main, .section, .clock, .venue, .blush, .rsvp, footer, .jump { background: var(--paper); }
+main { overflow: clip; }
+.section, footer { overflow-wrap: anywhere; }
+.section::before, .section::after, footer::after, .placeholder::before {
+  pointer-events:none;
+  filter: brightness(1.09) saturate(.84);
+  mix-blend-mode: multiply;
+}
+.venue::before,.venue::after,.album::before,.album::after,.rsvp::after,
+.datebook::before,.datebook::after,.faq::before,.faq::after {
+  background: url('./public/assets/rosas.webp') top right / 100% auto no-repeat;
+  width: 68cqw; height: 41cqw;
+  -webkit-mask-image: radial-gradient(ellipse 100% 98% at right top,black 52%,transparent 99%);
+  mask-image: radial-gradient(ellipse 100% 98% at right top,black 52%,transparent 99%);
+}
+.datebook::before,.faq::before { top:0; right:0; }
+.datebook::after,.faq::after { bottom:0; left:0; transform:rotate(180deg); }
+#details::before,.rsvp::before,.music-note::before {
+  height: 65cqw; top:0; left:0; right:0;
+  background: url('./public/assets/cerezo.webp') top center / 100% auto no-repeat;
+  -webkit-mask-image: linear-gradient(black 30%,transparent 99%);
+  mask-image: linear-gradient(black 30%,transparent 99%);
+}
+.clock::after,footer::after {
+  -webkit-mask-image: linear-gradient(transparent,black 42%);
+  mask-image: linear-gradient(transparent,black 42%);
+}
+.clock::after { bottom:-1px; }
+.blush::before {
+  inset:0; background: url('./public/assets/corona.webp') center / 100% 100% no-repeat;
+}
+.blush { padding: 25cqw 21cqw; }
+.blush h2 { font-size:clamp(25px,7.5cqw,37px); }
+.jump { display:flex; flex-wrap:wrap; justify-content:space-evenly; padding:8px 3px; }
+.jump a,.text-button,.back { font-size:16px; color:#703f39; text-decoration: underline; text-underline-offset:4px; text-decoration-color:#bb8f65; }
+.jump a { display:grid; align-items:center; min-height:44px; padding-inline:5px; font-size:clamp(14px,3.7cqw,17px); }
+.text-button,.back { display:block; margin:12px auto 0; padding:10px; background:none; border:0; min-height:44px; }
+#copied { display:block; }
+#details .letter { font-style:italic; max-width:27em; margin-top:24px; }
+#details .parents { margin-block:20px; }
+.datebook { padding:27cqw 12cqw 29cqw; }
+.datebook::before { transform:scaleX(-1); left:0; }
+.datebook::after { transform:scaleY(-1); right:0; left:auto; }
+#calendar {
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr));
+  margin:6cqw auto; padding-block:4cqw; border-block:1px solid #b38b5b;
+  font-variant-numeric:tabular-nums; gap:2px;
+}
+#calendar > * { display:grid; place-items:center; aspect-ratio:1; }
+#calendar b { font:600 clamp(11px,3cqw,14px) system-ui,sans-serif; color:#78493b; }
+#calendar .special { background:#88434a; color:#fff8ef; border-radius:50%; outline:1px solid #b08c52; outline-offset:1px; }
+.venue-inner { border:0; padding:24cqw 5cqw 23cqw; }
+.venue-inner::before,.venue-inner::after {
+  content:"";display:block;width:38%;height:6px;margin:0 auto 20px;
+  border-block:1px solid #b795634d;
+}
+.venue-inner::after { margin:20px auto 0; }
+.album { padding:30cqw 8cqw; }
+.album h2 { margin-bottom:24px; }
+.window {
+  border-radius:50cqw 50cqw 5px 5px; overflow:hidden; width:100%; isolation:isolate;
+  outline:1px solid #b68c52; outline-offset:5px; touch-action:pan-y pinch-zoom;
+}
+#reel { display:flex; width:100%; transition:transform .95s cubic-bezier(.22,.72,.2,1); }
+.slide { flex:0 0 100%; position:relative; aspect-ratio:4/5; display:grid; place-content:center; isolation:isolate; }
+.slide img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.placeholder { background:#f3dcc6; }
+.placeholder::before { content:""; position:absolute; inset:0; z-index:-1; background: url('./public/assets/jardin.webp') center bottom / 100% auto no-repeat; }
+.motif1::before,.motif4::before { background-image:url('./public/assets/rosas.webp'); background-size:100% 100%; }
+.motif2::before,.motif5::before { background-image:url('./public/assets/cerezo.webp'); background-position:top; }
+.motif3::before,.motif4::before { transform:scaleX(-1); }
+.motif5::before { transform:rotate(180deg); }
+.placeholder i { font:italic 13cqw/1.25 Georgia,serif; color:#87564b; }
+.placeholder span { margin:0 auto; font-size:4.4cqw; max-width:49cqw; font-style:italic; }
+.controls { display:flex; justify-content:center; align-items:center; gap:2cqw; margin:21px auto 0; }
+.controls button { border:1px solid #b78f68; background:transparent; min-width:44px; height:44px; border-radius:28px; line-height:1; font-size:25px; }
+#pause { font-size:15px; padding-inline:13px; }
+#position { font-size:15px; min-width:43px; }
+.music-note { padding:32cqw 14cqw 17cqw; }
+.notes { font-size:36px; color:#955d37; }
+.music-note p { margin:20px 0 28px; }
+.faq { padding:31cqw 10cqw 33cqw; }
+.faq h2 { margin-bottom:28px; }
+details { text-align:left; border-bottom:1px solid #ac815a70; }
+summary { cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; padding:17px 0; font-size:18px; color:#713b40; }
+summary::-webkit-details-marker { display:none; }
+summary::after { content:"+"; font-size:23px; }
+details[open] summary::after { content:"−"; }
+details p { font-size:16px; }
+.rsvp { padding:35cqw 7cqw 32cqw; }
+.rsvp #guest { margin:18px auto; }
+#rsvp-form { text-align:left; }
+fieldset { border:0; min-inline-size:0; padding:0; margin:24px 0 30px; }
+legend { padding:0 0 8px; color:#753c46; font:italic 25px/1.2 Georgia,serif; }
+form label { display:grid; gap:6px; margin:13px 0; font:15px/1.45 system-ui,sans-serif; }
+form input:not([type=radio]):not([type=checkbox]),form textarea,.rsvp form select {
+  font:16px/1.45 system-ui,sans-serif; min-height:48px; width:100%; min-width:0;
+  border:1px solid #b79776; border-radius:10px; background:#fff9eea8;
+  color:#4d302b; padding:11px 12px; margin:0; resize:vertical;
+}
+form label:not(.choice) { grid-template-columns:minmax(0,1fr); }
+form input,form textarea,select { accent-color:#86404a; scroll-margin-block:15vh; }
+form .choice { display:flex; align-items:center; gap:12px; min-height:48px; margin:6px 0; cursor:pointer; }
+.choice input { flex:none; width:21px; height:21px; margin:0; }
+.choice.consent { align-items:flex-start; font-size:14px; line-height:1.5; }
+.hint,#preview { text-align:center; font-style:italic; font-size:15px; }
+#send { display:block; width:100%; margin-top:26px; min-height:52px; }
+#send:disabled { opacity:.6; }
+#feedback { font-size:19px; color:#71373d; padding-block:16px; }
+footer .back { margin:8px auto 18px; }
+.fixed-controls button { min-width:44px; min-height:44px; }
+.intro { height:100vh; height:100dvh; }
+.envelope { height:100%; }
+body.locked { overflow:hidden; }
+@media (max-width:360px) {
+  .section { font-size:16px; }
+  .rsvp { padding-inline:6vw; }
+  .button { padding:12px 17px; }
+  .controls { gap:5px; }
+  .countdown small { font-size:9px; letter-spacing:.05em; }
+  .fixed-controls button { padding:8px; }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .intro { width:min(100vw,63dvh); }
+  .open-label { font-size:16px; top:62%; }
+  .skip { font-size:11px; bottom:6px; padding:8px; width:max-content; }
+}
+@media (prefers-reduced-motion:reduce) { #reel { transition:none; } }
+.map { display:block; width:100%; height:clamp(235px,68cqw,340px); background:#f4dfc2; border:4px solid #fff3db; outline:1px solid #b88b54; border-radius:24px; margin:24px auto 28px; }
+.upper-paper { clip-path:polygon(0 0,100% 0,100% 23.6%,60% 45%,61% 48%,59% 51%,55% 53.4%,49% 54.4%,43% 53%,39% 50%,38% 45%,0 23.6%); }
+.opening .lower-paper {clip-path:polygon(0 23.5%,38% 44.9%,39% 50%,43% 53%,49% 54.4%,55% 53.4%,59% 51%,61% 48%,60% 44.9%,100% 23.5%,100% 100%,0 100%);}
+.intro:not(.opening) .envelope { animation:breathe 6s ease-in-out infinite alternate; }
+.intro:not(.opening) .open-surface::before {content:""; position:absolute; inset:38% 37% 44% 37%; background:linear-gradient(112deg,transparent 28%,#fff5cfa8 47%,transparent 65%) 100% center/350% 100%; border-radius:50%; mix-blend-mode:screen; animation:foil 4s infinite;}
+@keyframes foil { 0%,25%{background-position:100% center} 70%,100%{background-position:0 center} }
+@keyframes breathe { to{filter:brightness(1.045) saturate(1.06)} }
+.open-label {top:64%;font-size:clamp(20px,5.8vw,28px);text-shadow:0 1px 4px #fff3e6;}
+.opening .upper-paper { transform-origin:50% 23.6%; animation:lift 3.8s .45s cubic-bezier(.37,.04,.22,1) both; }
+@keyframes lift {0%{transform:rotateX(0)} 46%{filter:brightness(1.14);opacity:1} 100%{transform:rotateX(146deg) translateY(-16%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro:not(.opening) .envelope,.intro:not(.opening) .open-surface::before{animation:none!important}}
+</style></head><body>
+<div id="intro" class="intro">
+  <div class="envelope">
+    <div class="lining"></div><div class="lower-paper"></div><div class="upper-paper"></div>
+    <div class="rays" aria-hidden="true"></div>
+    <div class="light" aria-hidden="true"></div><div class="glints" id="glints" aria-hidden="true"></div>
+    <button id="open" class="open-surface"><span class="open-label" data-t="open">Toca para abrir</span></button>
+  </div>
+  <button id="skip" class="skip" data-t="skip">Omitir animación</button>
+</div>
+<div class="fixed-controls"><button id="language">EN</button><button id="music" aria-label="Música">♫</button></div>
+<audio id="audio" src="./public/assets/musica.mp3" preload="none" loop></audio>
+<main id="main" inert>
+<section class="hero">
+  <div class="stationery">
+    <video id="brisa" muted playsinline loop preload="auto" poster="./public/assets/isabella.webp" src="./public/assets/brisa.mp4" aria-label="Quinceañera ilustrada de espaldas con mariposas y cabello al viento"></video>
+    <div class="inscription">
+      <p class="eyebrow" data-t="xv">MIS XV AÑOS</p><h1 aria-label="Isabella"><svg role="img" aria-label="Isabella" viewBox="77 -682 2779 703"><title>Isabella</title><path fill="currentColor" d="M81 0C135 -1 135 -1 162 -1C182 -1 182 -1 276 0H316L352 -25L259 -32C277 -118 341 -369 388 -542L446 -548L481 -573H447L328 -572C302 -572 285 -572 251 -573L216 -548L306 -542C287 -461 249 -309 191 -85C189 -78 182 -55 176 -32L117 -25ZM423 -83C422 -74 421 -66 421 -60C421 -16 451 13 495 13C527 13 569 1 601 -18C661 -52 696 -103 696 -153C696 -190 690 -198 633 -233C599 -255 585 -274 585 -300C585 -334 614 -364 648 -364C671 -364 689 -353 710 -325C744 -358 744 -358 757 -377C737 -401 718 -411 690 -411C617 -411 523 -325 523 -258C523 -227 539 -203 577 -176C627 -141 634 -132 634 -107C634 -71 588 -29 549 -29C527 -29 510 -41 500 -63C493 -78 491 -93 490 -128C479 -119 471 -114 467 -111C459 -106 450 -101 441 -95C440 -95 431 -88 423 -83ZM1192 -131C1119 -81 1102 -71 1092 -71C1085 -71 1080 -79 1080 -91C1080 -118 1103 -223 1140 -360C1151 -376 1153 -378 1169 -396C1121 -407 1087 -411 1043 -411C1002 -411 982 -407 957 -391C921 -370 879 -339 866 -325C828 -283 787 -148 787 -67C787 -19 803 13 828 13C850 13 883 -7 1008 -97C997 -46 993 -21 993 -8C993 6 999 13 1009 13C1022 13 1030 9 1101 -38C1135 -61 1154 -74 1191 -101ZM1016 -138C981 -112 963 -99 962 -98C929 -77 903 -64 890 -64C873 -64 864 -82 864 -114C864 -165 879 -231 905 -289C929 -344 951 -365 985 -365C1003 -365 1037 -360 1070 -352C1050 -280 1043 -253 1042 -248C1036 -223 1031 -198 1025 -172C1024 -167 1021 -155 1016 -138ZM1217 17 1249 -10C1277 1 1298 5 1317 5C1343 5 1349 2 1411 -37C1456 -62 1456 -62 1462 -66C1489 -83 1508 -104 1523 -131C1555 -189 1579 -276 1579 -335C1579 -381 1556 -411 1520 -411C1486 -411 1459 -396 1359 -325C1367 -360 1367 -360 1378 -410C1398 -509 1400 -515 1420 -560C1439 -603 1458 -616 1504 -616H1545L1586 -674C1566 -676 1553 -677 1542 -677C1505 -677 1487 -667 1403 -597C1335 -542 1335 -542 1300 -387C1281 -304 1263 -227 1243 -139C1225 -60 1223 -51 1207 13ZM1349 -284C1406 -326 1441 -344 1464 -344C1484 -344 1497 -326 1497 -295C1497 -255 1485 -195 1468 -152C1441 -85 1406 -52 1362 -52C1342 -52 1323 -57 1296 -71ZM1920 -137C1840 -69 1797 -44 1759 -44C1733 -44 1713 -61 1706 -87C1702 -103 1701 -114 1701 -143C1747 -172 1775 -192 1834 -236C1889 -277 1909 -310 1909 -355C1909 -390 1888 -411 1852 -411C1830 -411 1815 -406 1791 -393C1753 -371 1719 -344 1699 -320C1661 -274 1627 -164 1627 -83C1627 -24 1658 13 1709 13C1768 13 1844 -31 1919 -108ZM1704 -179C1721 -287 1766 -369 1810 -369C1826 -369 1837 -353 1837 -328C1837 -278 1808 -246 1704 -179ZM2187 -129C2166 -117 2166 -117 2123 -90C2094 -72 2077 -64 2066 -64C2056 -64 2048 -76 2048 -90V-99V-108C2048 -126 2093 -320 2130 -461C2169 -609 2178 -626 2222 -626C2237 -626 2247 -625 2271 -619L2314 -672C2293 -677 2283 -678 2269 -678C2229 -678 2198 -663 2149 -619C2105 -580 2094 -564 2081 -528C2073 -504 2051 -423 2041 -379L1969 -66C1968 -60 1967 -54 1967 -48C1967 -17 1984 13 2000 13H2006H2009C2015 16 2047 -6 2187 -107ZM2427 -129C2406 -117 2406 -117 2363 -90C2334 -72 2317 -64 2306 -64C2296 -64 2288 -76 2288 -90V-99V-108C2288 -126 2333 -320 2370 -461C2409 -609 2418 -626 2462 -626C2477 -626 2487 -625 2511 -619L2554 -672C2533 -677 2523 -678 2509 -678C2469 -678 2438 -663 2389 -619C2345 -580 2334 -564 2321 -528C2313 -504 2291 -423 2281 -379L2209 -66C2208 -60 2207 -54 2207 -48C2207 -17 2224 13 2240 13H2246H2249C2255 16 2287 -6 2427 -107ZM2852 -131C2779 -81 2762 -71 2752 -71C2745 -71 2740 -79 2740 -91C2740 -118 2763 -223 2800 -360C2811 -376 2813 -378 2829 -396C2781 -407 2747 -411 2703 -411C2662 -411 2642 -407 2617 -391C2581 -370 2539 -339 2526 -325C2488 -283 2447 -148 2447 -67C2447 -19 2463 13 2488 13C2510 13 2543 -7 2668 -97C2657 -46 2653 -21 2653 -8C2653 6 2659 13 2669 13C2682 13 2690 9 2761 -38C2795 -61 2814 -74 2851 -101ZM2676 -138C2641 -112 2623 -99 2622 -98C2589 -77 2563 -64 2550 -64C2533 -64 2524 -82 2524 -114C2524 -165 2539 -231 2565 -289C2589 -344 2611 -365 2645 -365C2663 -365 2697 -360 2730 -352C2710 -280 2703 -253 2702 -248C2696 -223 2691 -198 2685 -172C2684 -167 2681 -155 2676 -138Z"/></svg></h1>
+      
+      <p class="date" data-t="date">6 DE FEBRERO DE 2027</p>
+
+    </div>
+    <a href="#details" class="scroll" aria-label="Ver detalles">⌄</a>
+  </div>
+</section>
+<nav class="jump">
+  <a href="#fecha" data-t="when"></a><a href="#lugar" data-t="where"></a>
+  <a href="#album" data-t="album"></a><a href="#confirm" data-t="reply"></a>
+</nav>
+<section id="details" class="section">
+  <h2 data-t="moment"></h2><p data-t="message"></p>
+  <p class="family" data-t="blessing"></p>
+  <p class="parents">Daniela Quiroga <i>&amp;</i> Juan Zapana</p>
+  <p class="letter" data-t="parentsNote"></p>
+</section>
+<section class="section clock">
+  <h2 data-t="countdown"></h2>
+  <div class="countdown" id="countdown"></div>
+</section>
+<section class="section datebook" id="fecha">
+  <p class="eyebrow" data-t="save"></p><h2 data-t="month"></h2>
+  <div id="calendar"></div><p data-t="local"></p>
+  <a class="button" id="ics" download="Isabella-XV.ics" data-t="calendar"></a>
+</section>
+<section class="section venue" id="lugar">
+  <div class="venue-inner">
+    <h2 data-t="event"></h2><p class="eyebrow" data-t="day"></p><p data-t="time"></p>
+    <h3>Beautiful Creation Events Center</h3>
+    <p>13590 Minnieville Rd<br>Woodbridge, VA 22192</p>
+    <iframe class="map" title="Beautiful Creation Events Center · Woodbridge" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Beautiful%20Creation%20Events%20Center%2C%2013590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192&amp;z=16&amp;output=embed"></iframe>
+    <a class="button" href="https://share.google/nC7cGha6hKx3TpQR6" target="_blank" rel="noopener noreferrer" data-t="map"></a>
+    <button id="copy" class="text-button" data-t="copy"></button><small id="copied" role="status"></small>
+  </div>
+</section>
+<section class="section album" id="album">
+  <h2 data-t="gallery"></h2>
+  <div class="window" id="gallery"><div id="reel"></div></div>
+  <div class="controls">
+    <button type="button" id="prev">‹</button><span id="position"></span>
+    <button type="button" id="pause"></button><button type="button" id="next">›</button>
+  </div>
+</section>
+<section class="section blush"><h2 data-t="dress"></h2><p data-t="pending"></p></section>
+<section class="section music-note">
+  <div class="notes" aria-hidden="true">♫</div>
+  <h2 data-t="dance"></h2><p data-t="songText"></p>
+  <a href="#song" class="button" data-t="suggest"></a>
+</section>
+<section class="section faq">
+  <h2 data-t="questions"></h2>
+  <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+  <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+  <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+  <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+  <details><summary data-t="q5"></summary><p data-t="a5"></p></details>
+</section>
+<section class="section rsvp" id="confirm">
+  <h2 data-t="rsvp"></h2><p data-t="deadline"></p>
+  <div id="guest"></div>
+  <p id="preview" data-t="preview" hidden></p>
+  <form id="rsvp-form" hidden>
+    <p class="hint" data-t="required"></p>
+    <fieldset>
+      <legend data-t="contact"></legend>
+      <label><span data-t="full"></span><input name="fullName" required maxlength="100" autocomplete="name" pattern=".*\S.*"></label>
+      <label><span data-t="phone"></span><input type="tel" name="phone" required maxlength="35" autocomplete="tel" inputmode="tel" placeholder="+1 555 123 4567"></label>
+      <label><span data-t="email"></span><input name="email" type="email" maxlength="200" autocomplete="email"></label>
+      <label><span data-t="channel"></span><select name="channel"><option>WhatsApp</option><option value="SMS">SMS</option><option value="Call" data-t="call"></option></select></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="attend"></legend>
+      <label class="choice"><input type="radio" name="answer" value="yes" required><span data-t="yes"></span></label>
+      <label class="choice"><input type="radio" name="answer" value="no"><span data-t="decline"></span></label>
+    </fieldset>
+    <fieldset id="party" hidden disabled>
+      <legend data-t="group"></legend>
+      <label><span data-t="total"></span><select id="seats" name="seats"></select></label>
+      <div id="companions"></div>
+      <label><span data-t="kids"></span><select name="children" id="kids"></select></label>
+      <label><span data-t="food"></span><textarea rows="3" name="diet" maxlength="600"></textarea></label>
+      <label><span data-t="access"></span><textarea name="access" rows="2" maxlength="400"></textarea></label>
+    </fieldset>
+    <fieldset>
+      <legend data-t="forIsa"></legend>
+      <label><span data-t="song"></span><input id="song" name="song" maxlength="160"></label>
+      <label><span data-t="note"></span><textarea name="note" rows="4" maxlength="1000"></textarea></label>
+    </fieldset>
+    <label class="choice consent"><input type="checkbox" name="consent" required><span data-t="consent"></span></label>
+    <button type="submit" class="button" id="send" data-t="confirm"></button>
+  </form>
+  <p id="feedback" role="status" tabindex="-1"></p>
+  <button id="change" class="text-button" data-t="change" hidden></button>
+</section>
+<footer><h2 aria-label="Isabella"><svg role="img" aria-label="Isabella" viewBox="77 -682 2779 703"><title>Isabella</title><path fill="currentColor" d="M81 0C135 -1 135 -1 162 -1C182 -1 182 -1 276 0H316L352 -25L259 -32C277 -118 341 -369 388 -542L446 -548L481 -573H447L328 -572C302 -572 285 -572 251 -573L216 -548L306 -542C287 -461 249 -309 191 -85C189 -78 182 -55 176 -32L117 -25ZM423 -83C422 -74 421 -66 421 -60C421 -16 451 13 495 13C527 13 569 1 601 -18C661 -52 696 -103 696 -153C696 -190 690 -198 633 -233C599 -255 585 -274 585 -300C585 -334 614 -364 648 -364C671 -364 689 -353 710 -325C744 -358 744 -358 757 -377C737 -401 718 -411 690 -411C617 -411 523 -325 523 -258C523 -227 539 -203 577 -176C627 -141 634 -132 634 -107C634 -71 588 -29 549 -29C527 -29 510 -41 500 -63C493 -78 491 -93 490 -128C479 -119 471 -114 467 -111C459 -106 450 -101 441 -95C440 -95 431 -88 423 -83ZM1192 -131C1119 -81 1102 -71 1092 -71C1085 -71 1080 -79 1080 -91C1080 -118 1103 -223 1140 -360C1151 -376 1153 -378 1169 -396C1121 -407 1087 -411 1043 -411C1002 -411 982 -407 957 -391C921 -370 879 -339 866 -325C828 -283 787 -148 787 -67C787 -19 803 13 828 13C850 13 883 -7 1008 -97C997 -46 993 -21 993 -8C993 6 999 13 1009 13C1022 13 1030 9 1101 -38C1135 -61 1154 -74 1191 -101ZM1016 -138C981 -112 963 -99 962 -98C929 -77 903 -64 890 -64C873 -64 864 -82 864 -114C864 -165 879 -231 905 -289C929 -344 951 -365 985 -365C1003 -365 1037 -360 1070 -352C1050 -280 1043 -253 1042 -248C1036 -223 1031 -198 1025 -172C1024 -167 1021 -155 1016 -138ZM1217 17 1249 -10C1277 1 1298 5 1317 5C1343 5 1349 2 1411 -37C1456 -62 1456 -62 1462 -66C1489 -83 1508 -104 1523 -131C1555 -189 1579 -276 1579 -335C1579 -381 1556 -411 1520 -411C1486 -411 1459 -396 1359 -325C1367 -360 1367 -360 1378 -410C1398 -509 1400 -515 1420 -560C1439 -603 1458 -616 1504 -616H1545L1586 -674C1566 -676 1553 -677 1542 -677C1505 -677 1487 -667 1403 -597C1335 -542 1335 -542 1300 -387C1281 -304 1263 -227 1243 -139C1225 -60 1223 -51 1207 13ZM1349 -284C1406 -326 1441 -344 1464 -344C1484 -344 1497 -326 1497 -295C1497 -255 1485 -195 1468 -152C1441 -85 1406 -52 1362 -52C1342 -52 1323 -57 1296 -71ZM1920 -137C1840 -69 1797 -44 1759 -44C1733 -44 1713 -61 1706 -87C1702 -103 1701 -114 1701 -143C1747 -172 1775 -192 1834 -236C1889 -277 1909 -310 1909 -355C1909 -390 1888 -411 1852 -411C1830 -411 1815 -406 1791 -393C1753 -371 1719 -344 1699 -320C1661 -274 1627 -164 1627 -83C1627 -24 1658 13 1709 13C1768 13 1844 -31 1919 -108ZM1704 -179C1721 -287 1766 -369 1810 -369C1826 -369 1837 -353 1837 -328C1837 -278 1808 -246 1704 -179ZM2187 -129C2166 -117 2166 -117 2123 -90C2094 -72 2077 -64 2066 -64C2056 -64 2048 -76 2048 -90V-99V-108C2048 -126 2093 -320 2130 -461C2169 -609 2178 -626 2222 -626C2237 -626 2247 -625 2271 -619L2314 -672C2293 -677 2283 -678 2269 -678C2229 -678 2198 -663 2149 -619C2105 -580 2094 -564 2081 -528C2073 -504 2051 -423 2041 -379L1969 -66C1968 -60 1967 -54 1967 -48C1967 -17 1984 13 2000 13H2006H2009C2015 16 2047 -6 2187 -107ZM2427 -129C2406 -117 2406 -117 2363 -90C2334 -72 2317 -64 2306 -64C2296 -64 2288 -76 2288 -90V-99V-108C2288 -126 2333 -320 2370 -461C2409 -609 2418 -626 2462 -626C2477 -626 2487 -625 2511 -619L2554 -672C2533 -677 2523 -678 2509 -678C2469 -678 2438 -663 2389 -619C2345 -580 2334 -564 2321 -528C2313 -504 2291 -423 2281 -379L2209 -66C2208 -60 2207 -54 2207 -48C2207 -17 2224 13 2240 13H2246H2249C2255 16 2287 -6 2427 -107ZM2852 -131C2779 -81 2762 -71 2752 -71C2745 -71 2740 -79 2740 -91C2740 -118 2763 -223 2800 -360C2811 -376 2813 -378 2829 -396C2781 -407 2747 -411 2703 -411C2662 -411 2642 -407 2617 -391C2581 -370 2539 -339 2526 -325C2488 -283 2447 -148 2447 -67C2447 -19 2463 13 2488 13C2510 13 2543 -7 2668 -97C2657 -46 2653 -21 2653 -8C2653 6 2659 13 2669 13C2682 13 2690 9 2761 -38C2795 -61 2814 -74 2851 -101ZM2676 -138C2641 -112 2623 -99 2622 -98C2589 -77 2563 -64 2550 -64C2533 -64 2524 -82 2524 -114C2524 -165 2539 -231 2565 -289C2589 -344 2611 -365 2645 -365C2663 -365 2697 -360 2730 -352C2710 -280 2703 -253 2702 -248C2696 -223 2691 -198 2685 -172C2684 -167 2681 -155 2676 -138Z"/></svg></h2><p data-t="thanks">Gracias por ser parte de mi historia.</p><a class="back" href="#main" data-t="top"></a><small>Bauttech · Soluciones Tecnológicas</small></footer></main><script>(async function(){const $=s=>document.querySelector(s), audio=$('#audio');
+const translations={
+es:{open:'Toca para abrir',skip:'Omitir animación',xv:'MIS XV AÑOS',date:'6 DE FEBRERO DE 2027',blessing:'Con la bendición y el amor de mis padres',moment:'Un momento inolvidable',message:'Quiero compartir contigo la alegría de celebrar mis quince años, una noche llena de sueños, amor y recuerdos que guardaré para siempre.',countdown:'La cuenta regresiva',event:'La celebración',day:'SÁBADO, 6 DE FEBRERO DE 2027',time:'16:00 · Hora local',map:'Cómo llegar',gallery:'Galería',galleryEmpty:'Próximamente',dress:'Código de vestimenta',pending:'Falta definir',rsvp:'Confirma tu asistencia',deadline:'Fecha límite: 23 de enero de 2027',seats:'Número de asistentes',confirm:'Guardar respuesta',preview:'Vista previa. Los pases se mostrarán al ingresar con tu enlace personalizado.',thanks:'Gracias por ser parte de mi historia.',units:['Días','Horas','Min','Seg'],reserved:'Pases reservados',decline:'No asistiré',saved:'¡Respuesta guardada!',missing:'Esta invitación no está disponible.',closed:'Confirmaciones cerradas.',error:'No se pudo guardar. Intenta nuevamente.'},
+en:{open:'Tap to open',skip:'Skip animation',xv:'MY QUINCEAÑERA',date:'FEBRUARY 6, 2027',blessing:'With the blessing and love of my parents',moment:'An unforgettable moment',message:'I want to share the joy of celebrating my fifteenth birthday with you, a night full of dreams, love and memories I will cherish forever.',countdown:'The countdown',event:'The celebration',day:'SATURDAY, FEBRUARY 6, 2027',time:'4:00 PM · Local time',map:'Get directions',gallery:'Gallery',galleryEmpty:'Coming soon',dress:'Dress code',pending:'To be determined',rsvp:'RSVP',deadline:'Please reply by January 23, 2027',seats:'Number of guests attending',confirm:'Save response',preview:'Preview. Your reserved seats appear when you open your personal invitation link.',thanks:'Thank you for being part of my story.',units:['Days','Hours','Min','Sec'],reserved:'Reserved seats',decline:'I cannot attend',saved:'Your response has been saved!',missing:'This invitation is unavailable.',closed:'RSVP is closed.',error:'Unable to save. Please try again.'}};
+let lang='es', guest=null, failed=false, started=false, timer;
+const offlinePreview = location.protocol === 'file:';
+const code = offlinePreview || location.pathname==='/index.html' ? '' : location.pathname.slice(1);
+const words = {
+  when:['Fecha','Date'], where:['Lugar','Venue'], album:['Álbum','Album'], reply:['Confirmar','RSVP'],
+  message:['Hay personas que han estado presentes en cada etapa de mi vida. Al cumplir quince años, quiero que estés conmigo para bailar, reír y guardar un recuerdo más a tu lado.','Some people have been there through every chapter of my life. As I turn fifteen, I want you by my side to dance, laugh and make one more memory together.'],
+  parentsNote:['Mamá y papá, gracias por cada abrazo, cada consejo y por hacer de este día un sueño compartido.','Mom and Dad, thank you for every hug, every word of advice and for making this day a dream we share.'],
+  save:['RESERVA LA FECHA','SAVE THE DATE'], month:['Febrero 2027','February 2027'],
+  local:['Sábado 6 · 16:00 en Woodbridge, Virginia','Saturday the 6th · 4:00 PM in Woodbridge, Virginia'],
+  calendar:['Agregar al calendario','Add to calendar'],copy:['Copiar dirección','Copy address'],copied:['Dirección copiada','Address copied'],
+  gallery:['Mi álbum de recuerdos','My memory album'],photos:['Fotografías próximamente','Photos coming soon'],
+  play:['Reanudar','Play'],stop:['Pausar','Pause'],previous:['Anterior','Previous'],next:['Siguiente','Next'],
+  dance:['¡A bailar!','Let’s dance!'],songText:['¿Qué canción te haría correr a la pista? Déjame el título y el artista al confirmar tu asistencia.','Which song gets you on the dance floor? Leave the title and artist with your RSVP.'],
+  suggest:['Sugerir una canción','Suggest a song'],questions:['Antes de la fiesta','Before the party'],
+  q1:['¿Cuántos pases tengo?','How many seats do I have?'],a1:['Abre tu enlace personal. En la confirmación encontrarás el total reservado para tu grupo, incluyéndote.','Open your personal link. Your RSVP shows the total seats reserved for your group, including you.'],
+  q2:['¿Hasta cuándo puedo responder?','When is the RSVP deadline?'],a2:['Puedes confirmar o actualizar tu respuesta hasta el 23 de enero de 2027 inclusive, según la hora de Virginia.','You can reply or update your RSVP through January 23, 2027, Virginia time.'],
+  q3:['¿Cómo cambio mi respuesta?','How can I change my RSVP?'],a3:['Vuelve a abrir tu enlace y pulsa “Modificar respuesta”. Envía de nuevo los datos de todo el grupo para reemplazar la respuesta anterior.','Open your link again and choose “Change response”. Resubmit the details for your entire party to replace the previous response.'],
+  q4:['¿Dónde indico una alergia?','Where can I mention an allergy?'],a4:['Al elegir que asistirás, escribe el nombre de la persona y su restricción en el apartado de alimentación.','Choose that you will attend, then enter the person’s name and their dietary needs in the food section.'],
+  q5:['¿Qué debo vestir?','What should I wear?'],a5:['El código de vestimenta está por definir. Podrás consultarlo aquí cuando esté listo.','The dress code is still being decided. Check back here for updates.'],
+  preview:['Vista previa con 4 pases de ejemplo. Puedes probar el formulario sin enviar datos.','Preview with 4 sample seats. You can try the form without sending any data.'],
+  required:['* Campos obligatorios','* Required fields'],contact:['Tus datos','Your details'],full:['Nombre y apellido *','Full name *'],phone:['Teléfono con prefijo de país *','Phone with country code *'],email:['Correo electrónico','Email address'],channel:['Medio de contacto preferido','Preferred contact method'],call:['Llamada','Phone call'],
+  attend:['¿Podrás acompañarme? *','Will you be there? *'],yes:['Sí, asistiré','Yes, I will attend'],group:['Tu grupo','Your party'],total:['Personas que asistirán, incluyéndote *','Guests attending, including you *'],companion:['Nombre del acompañante','Guest name'],kids:['Menores incluidos en el total','Children included in the total'],food:['Alergias o restricciones alimentarias por persona','Food allergies or dietary restrictions by guest'],access:['Apoyo de movilidad o accesibilidad','Mobility or accessibility requests'],forIsa:['Para Isabella','For Isabella'],song:['Canción y artista','Song and artist'],note:['Escríbele un mensaje a Isabella','Leave a message for Isabella'],consent:['Autorizo a la familia a usar los datos que comparto para organizar la celebración y contactarme sobre el evento. *','I agree that the family may use the information I provide to plan the celebration and contact me about this event. *'],
+  change:['Modificar respuesta','Change response'],confirm:['Enviar respuesta','Submit RSVP'],try:['Probar respuesta','Test RSVP'],demo:['Prueba completada. No se envió ningún dato.','Preview complete. No data was sent.'],no:['Gracias por avisarnos. Te vamos a extrañar.','Thank you for letting us know. We’ll miss you.'],accepted:['¡Gracias! Asistentes confirmados','Thank you! Guests confirmed'],invalid:['Revisa el teléfono y los datos de los asistentes.','Check your phone number and guest details.'],top:['Volver al inicio ↑','Back to top ↑'],
+  weekdays:['Lun Mar Mié Jue Vie Sáb Dom','Mon Tue Wed Thu Fri Sat Sun']
+};
+for (const [key, pair] of Object.entries(words)) {
+  translations.es[key] = pair[0];
+  translations.en[key] = pair[1];
+}
+translations.es.preview='Para confirmar, abre el enlace personal que recibiste de la familia.';
+translations.en.preview='Please open your personal invitation link to RSVP.';
+translations.es.confirm='Enviar';
+translations.en.confirm='Send';
+const tr = key => translations[lang][key];
+const form = $('#rsvp-form');
+let editing = false;
+let feedback = '';
+let slide = 0, photos = [], rotation;
+let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function renderCalendar() {
+  const labels = tr('weekdays').split(' ');
+  const days = Array.from({length:28}, (_,i) => i + 1);
+  $('#calendar').replaceChildren(...[...labels,...days].map(value => {
+    const cell = document.createElement(typeof value === 'number' ? 'span' : 'b');
+    cell.textContent = value;
+    if (value === 6) cell.className = 'special';
+    return cell;
+  }));
+  const lines = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Bauttech//Isabella XV//ES',
+    'BEGIN:VEVENT','UID:isabellaxv-20270206@bauttech','DTSTAMP:20261204T000000Z',
+    'DTSTART:20270206T210000Z','SUMMARY:Isabella · '+tr('xv'),
+    'LOCATION:Beautiful Creation Events Center\\, 13590 Minnieville Rd\\,',
+    '  Woodbridge\\, VA 22192','URL:https://share.google/nC7cGha6hKx3TpQR6','END:VEVENT','END:VCALENDAR',''];
+  $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'));
+}
+$('#copy').onclick = async () => {
+  const address = '13590 Minnieville Rd, Woodbridge, VA 22192';
+  try {
+    await navigator.clipboard.writeText(address);
+    $('#copied').textContent = tr('copied');
+  } catch { window.prompt(tr('copy'),address); }
+};
+function updateParty() {
+  const attending = form.elements.answer.value === 'yes';
+  $('#party').disabled = $('#party').hidden = !attending;
+  const count = Number($('#seats').value);
+  const kids = $('#kids');
+  const selected = Math.min(Number(kids.value),count);
+  kids.replaceChildren(...Array.from({length:count+1},(_,i)=>new Option(i,i)));
+  kids.value=String(selected);
+  const group = $('#companions');
+  while (group.children.length < count-1) {
+    const label = document.createElement('label');
+    const field = document.createElement('input');
+    field.required=true;
+    field.maxLength=100;
+    field.pattern='.*\\S.*';
+    field.autocomplete='off';
+    label.append(document.createElement('span'),field);
+    group.append(label);
+  }
+  [...group.children].forEach((label,i)=>{
+    label.hidden=label.lastChild.disabled=i>=count-1;
+    label.firstChild.textContent=tr('companion')+' '+(i+1)+' *';
+  });
+}
+form.onchange=updateParty;
+function renderGuest() {
+  const guestBox=$('#guest');
+  guestBox.replaceChildren();
+  $('#preview').hidden=!!code;
+  if (failed) {
+    guestBox.textContent=tr('missing');
+    return;
+  }
+  if (!guest) return;
+  if (code) {
+    const name=document.createElement('h3');
+    name.textContent=guest.name;
+    const passes=document.createElement('p');
+    passes.textContent=tr('reserved')+' · '+guest.passes;
+    guestBox.append(name,passes);
+  }
+  const closed=!!code && (guest.closed || Date.now()>=Date.parse('2027-01-24T05:00:00Z'));
+  const answered=guest.status!=='pending' && !editing;
+  form.hidden=closed || answered;
+  $('#change').hidden=closed || !answered;
+  $('#send').textContent=tr('confirm');
+  let result=feedback ? tr(feedback) : '';
+  if (answered && code) result=guest.confirmed ? tr('accepted')+' · '+guest.confirmed : tr('no');
+  $('#feedback').textContent=closed ? result+' '+tr('closed') : result;
+  $('#feedback').hidden=!$('#feedback').textContent;
+  updateParty();
+}
+function startForm() {
+  if (!guest) return;
+  const select=$('#seats');
+  select.replaceChildren(...Array.from({length:guest.passes},(_,i)=>new Option(i+1,i+1)));
+  select.value=String(guest.confirmed || 1);
+}
+$('#change').onclick=()=>{
+  editing=true;
+  feedback='';
+  renderGuest();
+  form.elements.fullName.focus();
+};
+$('.music-note a').onclick=event=>{
+  event.preventDefault();
+  if (!$('#change').hidden) $('#change').click();
+  if (!form.hidden) $('#song').focus();
+  else $('#confirm').scrollIntoView();
+};
+function setLang(value) {
+  lang=value;
+  document.documentElement.lang=value;
+  $('#language').textContent=value==='es'?'EN':'ES';
+  $('#music').setAttribute('aria-label',value==='es'?'Música':'Music');
+  $('.scroll').setAttribute('aria-label',tr('when'));
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+  renderCalendar();
+  renderGuest();
+  albumLabels();
+  count();
+}
+
+$('#language').onclick=()=>setLang(lang==='es'?'en':'es');
+function count(){let n=Math.max(0,Math.floor((Date.parse('2027-02-06T21:00:00Z')-Date.now())/1000));let a=[Math.floor(n/86400),Math.floor(n%86400/3600),Math.floor(n%3600/60),n%60];$('#countdown').replaceChildren(...a.map((v,i)=>{const d=document.createElement('div');const b=document.createElement('b');b.textContent=String(v).padStart(2,'0');const s=document.createElement('small');s.textContent=translations[lang].units[i];d.append(b,s);return d;}));}
+document.body.classList.add('locked');
+const breeze = $('#brisa');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+function playBreeze() {
+  if (!started || reducedMotion.matches || document.hidden) return;
+  breeze.muted = true;
+  breeze.play().catch(() => { /* The illustrated poster stays visible. */ });
+}
+function finish() {
+  clearTimeout(timer);
+  $('#intro').classList.add('hidden');
+  $('#main').inert = false;
+  document.body.classList.remove('locked');
+  document.body.classList.add('opened');
+  if (!reducedMotion.matches) {
+    if (breeze.readyState >= 1 && !breeze.error && breeze.currentTime > 2) breeze.currentTime = 0;
+    playBreeze();
+  }
+}
+function start(skip = false) {
+  if (!started) {
+    started = true;
+    if (skip) playBreeze();
+    audio.play().then(() => $('#music').textContent = '❚❚').catch(() => {});
+  }
+  if (skip || reducedMotion.matches) return finish();
+  $('#intro').classList.add('opening');
+  $('#open').disabled = true;
+  setTimeout(playBreeze, 6700);
+  timer = setTimeout(finish, 8000);
+}
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) breeze.pause();
+  else playBreeze();
+});
+reducedMotion.addEventListener('change', () => {
+  if (reducedMotion.matches) breeze.pause();
+  else playBreeze();
+});
+$('#open').onclick=()=>start();$('#skip').onclick=()=>start(true);$('#music').onclick=()=>{if(audio.paused)audio.play().then(()=>$('#music').textContent='❚❚').catch(()=>{});else{audio.pause();$('#music').textContent='♫';}};
+// Stagger the glints so that light travels outwards from the wax seal.
+const glints = $('#glints');
+for (let index = 0; index < 72; index++) {
+  const spark = document.createElement('i');
+  const angle = index * 2.39996;
+  const radius = 0.24 + Math.random() * 0.76;
+  spark.style.setProperty('--x', Math.cos(angle) * radius * 54 + '%');
+  spark.style.setProperty('--y', Math.sin(angle) * radius * 50 - 6 + '%');
+  spark.style.setProperty('--size', (index % 5 ? 2 + Math.random() * 5 : 12 + Math.random() * 10) + 'px');
+  spark.style.setProperty('--delay', (0.55 + Math.random() * 3.35) + 's');
+  spark.style.setProperty('--flight', (2.9 + Math.random() * 1.3) + 's');
+  glints.append(spark);
+}
+form.onsubmit = async event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  const confirmed = values.get('answer') === 'yes' ? Number(values.get('seats')) : 0;
+  const fields = ['fullName','phone','email','channel','diet','access','song','note'];
+  const details = Object.fromEntries(fields.map(key=>[key,String(values.get(key)||'').trim()]));
+  details.children = Number(values.get('children')||0);
+  details.names = confirmed ? [...document.querySelectorAll('#companions input:not(:disabled)')].map(input=>input.value.trim()) : [];
+  details.consent = values.has('consent');
+  const digits=details.phone.replace(/\D/g,'');
+  if(!details.fullName || digits.length<7 || digits.length>15 || !/^[+0-9(). -]+$/.test(details.phone) || details.names.some(n=>!n)) {
+    feedback='invalid';
+    renderGuest();
+    $('#feedback').focus();
+    return;
+  }
+  $('#send').disabled=true;
+  try {
+    if (code) {
+      const res=await fetch('/api/invite/'+encodeURIComponent(code),{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({confirmed,details})
+      });
+      if(res.status===409) guest.closed=true;
+      if(!res.ok) throw new Error();
+      guest=await res.json();
+      feedback='';
+    } else {
+      guest.confirmed=confirmed;
+      guest.status=confirmed?'accepted':'declined';
+      feedback='demo';
+    }
+    editing=false;
+  } catch { feedback=guest.closed?'':'error'; }
+  finally {
+    $('#send').disabled=false;
+    renderGuest();
+    $('#feedback').focus();
+  }
+};
+function albumLabels() {
+  $('#prev').setAttribute('aria-label',tr('previous'));
+  $('#next').setAttribute('aria-label',tr('next'));
+  $('#pause').textContent=tr(paused?'play':'stop');
+  $('#gallery').setAttribute('aria-label',tr('gallery'));
+  document.querySelectorAll('.placeholder span').forEach(node=>node.textContent=tr('photos'));
+}
+function updateSlide(step) {
+  const total=$('#reel').children.length;
+  if (!total) return;
+  slide=(slide+step+total)%total;
+  $('#reel').style.transform='translateX('+(-slide*100)+'%)';
+  $('#position').textContent=(slide+1)+' / '+total;
+  [...$('#reel').children].forEach((el,i)=>el.setAttribute('aria-hidden',String(i!==slide)));
+  clearTimeout(rotation);
+  if (!paused && !document.hidden && total>1) rotation=setTimeout(()=>updateSlide(1),3500);
+}
+function buildAlbum() {
+  const reel=$('#reel');
+  reel.replaceChildren();
+  const items=photos.length ? photos : Array(6).fill(null);
+  items.forEach((url,i)=>{
+    const frame=document.createElement('div');
+    frame.className='slide';
+    const empty=()=>{
+      frame.className='slide placeholder motif'+(i%6);
+      const number=document.createElement('i');
+      number.textContent=String(i+1).padStart(2,'0');
+      const caption=document.createElement('span');
+      caption.textContent=tr('photos');
+      frame.replaceChildren(number,caption);
+    };
+    if(url) {
+      const photo=new Image();
+      photo.alt='Isabella · '+(i+1);
+      photo.onerror=empty;
+      photo.src=url;
+      frame.append(photo);
+    } else empty();
+    reel.append(frame);
+  });
+  $('.controls').hidden=items.length<2;
+  slide=0;
+  updateSlide(0);
+}
+$('#prev').onclick=()=>updateSlide(-1);
+$('#next').onclick=()=>updateSlide(1);
+$('#pause').onclick=()=>{paused=!paused;albumLabels();updateSlide(0);};
+let touch;
+$('#gallery').addEventListener('touchstart',e=>{touch=e.touches[0];clearTimeout(rotation);},{passive:true});
+$('#gallery').addEventListener('touchend',e=>{
+  if (!touch) return;
+  const dx=e.changedTouches[0].clientX-touch.clientX;
+  const dy=e.changedTouches[0].clientY-touch.clientY;
+  updateSlide(Math.abs(dx)>Math.max(34,Math.abs(dy))?-Math.sign(dx):0);
+  touch=null;
+},{passive:true});
+$('#gallery').addEventListener('touchcancel',()=>updateSlide(0));
+document.addEventListener('visibilitychange',()=>updateSlide(0));
+reducedMotion.addEventListener('change',()=>{paused=reducedMotion.matches;albumLabels();updateSlide(0);});
+if (code) {
+  try {
+    const res=await fetch('/api/invite/'+encodeURIComponent(code));
+    if(!res.ok) throw new Error();
+    guest=await res.json();
+    lang=guest.lang;
+  } catch { failed=true; }
+} else { $('.music-note a').hidden=true; }
+startForm();
+setLang(lang);
+setInterval(count,1000);
+buildAlbum();
+if (!offlinePreview) {
+  try {
+    const list=await (await fetch('./public/assets/gallery.json')).json();
+    if(Array.isArray(list)) photos=list.filter(url=>typeof url==='string' && url.trim());
+    if(photos.length) buildAlbum();
+  } catch { /* The illustrated album remains available offline. */ }
+}
+
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        reveal.unobserve(entry.target);
+      }
+    }
+  }, {threshold: 0});
+  document.querySelectorAll('.section').forEach(section => {
+    section.classList.add('reveal');
+    reveal.observe(section);
+  });
+}
+})();</script></body></html>
