@@ -1,7 +1,8 @@
 const $=s=>document.querySelector(s), audio=$('#audio');
+audio.addEventListener('playing',()=>$('#music').classList.add('playing')); audio.addEventListener('pause',()=>$('#music').classList.remove('playing'));
 const translations={
-es:{open:'Toca para abrir',skip:'Omitir animación',xv:'MIS XV AÑOS',date:'6 DE FEBRERO DE 2027',blessing:'Con la bendición y el amor de mis padres',moment:'Un momento inolvidable',message:'Quiero compartir contigo la alegría de celebrar mis quince años, una noche llena de sueños, amor y recuerdos que guardaré para siempre.',countdown:'La cuenta regresiva',event:'La celebración',day:'SÁBADO, 6 DE FEBRERO DE 2027',time:'16:00 · Hora local',map:'Cómo llegar',gallery:'Galería',galleryEmpty:'Próximamente',dress:'Código de vestimenta',pending:'Falta definir',rsvp:'Confirma tu asistencia',deadline:'Fecha límite: 23 de enero de 2027',seats:'Número de asistentes',confirm:'Guardar respuesta',preview:'Vista previa. Los pases se mostrarán al ingresar con tu enlace personalizado.',thanks:'Gracias por ser parte de mi historia.',units:['Días','Horas','Min','Seg'],reserved:'Pases reservados',decline:'No asistiré',saved:'¡Respuesta guardada!',missing:'Esta invitación no está disponible.',closed:'Confirmaciones cerradas.',error:'No se pudo guardar. Intenta nuevamente.'},
-en:{open:'Tap to open',skip:'Skip animation',xv:'MY QUINCEAÑERA',date:'FEBRUARY 6, 2027',blessing:'With the blessing and love of my parents',moment:'An unforgettable moment',message:'I want to share the joy of celebrating my fifteenth birthday with you, a night full of dreams, love and memories I will cherish forever.',countdown:'The countdown',event:'The celebration',day:'SATURDAY, FEBRUARY 6, 2027',time:'4:00 PM · Local time',map:'Get directions',gallery:'Gallery',galleryEmpty:'Coming soon',dress:'Dress code',pending:'To be determined',rsvp:'RSVP',deadline:'Please reply by January 23, 2027',seats:'Number of guests attending',confirm:'Save response',preview:'Preview. Your reserved seats appear when you open your personal invitation link.',thanks:'Thank you for being part of my story.',units:['Days','Hours','Min','Sec'],reserved:'Reserved seats',decline:'I cannot attend',saved:'Your response has been saved!',missing:'This invitation is unavailable.',closed:'RSVP is closed.',error:'Unable to save. Please try again.'}};
+es:{open:'Toca para abrir',skip:'Omitir animación',xv:'MIS XV AÑOS',date:'6 DE FEBRERO DE 2027',blessing:'Con la bendición y el amor de mis padres',moment:'Un momento inolvidable',message:'Quiero compartir contigo la alegría de celebrar mis quince años, una noche llena de sueños, amor y recuerdos que guardaré para siempre.',countdown:'La cuenta regresiva',event:'La celebración',day:'SÁBADO, 6 DE FEBRERO DE 2027',time:'16:00 · Hora local',map:'Cómo llegar',gallery:'Galería',galleryEmpty:'Próximamente',dress:'Código de vestimenta',rsvp:'Confirma tu asistencia',deadline:'Fecha límite: 23 de enero de 2027',seats:'Número de asistentes',confirm:'Guardar respuesta',preview:'Vista previa. Los pases se mostrarán al ingresar con tu enlace personalizado.',thanks:'Gracias por ser parte de mi historia.',units:['Días','Horas','Min','Seg'],reserved:'Pases reservados',decline:'No asistiré',saved:'¡Respuesta guardada!',missing:'Esta invitación no está disponible.',closed:'Confirmaciones cerradas.',error:'No se pudo guardar. Intenta nuevamente.'},
+en:{open:'Tap to open',skip:'Skip animation',xv:'MY QUINCEAÑERA',date:'FEBRUARY 6, 2027',blessing:'With the blessing and love of my parents',moment:'An unforgettable moment',message:'I want to share the joy of celebrating my fifteenth birthday with you, a night full of dreams, love and memories I will cherish forever.',countdown:'The countdown',event:'The celebration',day:'SATURDAY, FEBRUARY 6, 2027',time:'4:00 PM · Local time',map:'Get directions',gallery:'Gallery',galleryEmpty:'Coming soon',dress:'Dress code',rsvp:'RSVP',deadline:'Please reply by January 23, 2027',seats:'Number of guests attending',confirm:'Save response',preview:'Preview. Your reserved seats appear when you open your personal invitation link.',thanks:'Thank you for being part of my story.',units:['Days','Hours','Min','Sec'],reserved:'Reserved seats',decline:'I cannot attend',saved:'Your response has been saved!',missing:'This invitation is unavailable.',closed:'RSVP is closed.',error:'Unable to save. Please try again.'}};
 let lang='es', guest=null, failed=false, started=false, timer;
 const offlinePreview = location.protocol === 'file:';
 const code = offlinePreview || location.pathname==='/index.html' ? '' : location.pathname.slice(1);
@@ -20,7 +21,12 @@ const words = {
   q2:['¿Hasta cuándo puedo responder?','When is the RSVP deadline?'],a2:['Puedes confirmar o actualizar tu respuesta hasta el 23 de enero de 2027 inclusive, según la hora de Virginia.','You can reply or update your RSVP through January 23, 2027, Virginia time.'],
   q3:['¿Cómo cambio mi respuesta?','How can I change my RSVP?'],a3:['Vuelve a abrir tu enlace y pulsa “Modificar respuesta”. Envía de nuevo los datos de todo el grupo para reemplazar la respuesta anterior.','Open your link again and choose “Change response”. Resubmit the details for your entire party to replace the previous response.'],
   q4:['¿Dónde indico una alergia?','Where can I mention an allergy?'],a4:['Al elegir que asistirás, escribe el nombre de la persona y su restricción en el apartado de alimentación.','Choose that you will attend, then enter the person’s name and their dietary needs in the food section.'],
-  q5:['¿Qué debo vestir?','What should I wear?'],a5:['El código de vestimenta está por definir. Podrás consultarlo aquí cuando esté listo.','The dress code is still being decided. Check back here for updates.'],
+  q5:['¿Qué debo vestir?','What should I wear?'],a5:['La vestimenta es formal. Evita el champagne, el dorado, el blush y todos los tonos de rosa.','Formal attire. Please avoid champagne, gold, blush and all shades of pink.'],
+  waitingDay:['¡Ya quiero celebrar contigo!','I can’t wait to celebrate with you!'],
+  formal:['Formal','Formal attire'], outfit:['Vestido largo o traje formal.','An evening gown or a formal suit.'],
+  colors:['Por favor, evita el champagne, el dorado, el blush y cualquier tono que lleve rosado.','Please avoid champagne, gold, blush and any color with pink undertones.'],
+  schedule:['El programa','Schedule'],plan:['Así celebraremos mis quince años','Here’s what we have planned'],
+  act0:['Recepción y bienvenida','Reception and welcome'],act1:['Gran entrada','Grand entrance'],act2:['Cena y fotos','Dinner and photos'],act3:['Baile sorpresa','Surprise dance'],act4:['Corte del pastel','Cake cutting'],act5:['¡A bailar!','The party begins'],
   preview:['Vista previa con 4 pases de ejemplo. Puedes probar el formulario sin enviar datos.','Preview with 4 sample seats. You can try the form without sending any data.'],
   required:['* Campos obligatorios','* Required fields'],contact:['Tus datos','Your details'],full:['Nombre y apellido *','Full name *'],phone:['Teléfono con prefijo de país *','Phone with country code *'],email:['Correo electrónico','Email address'],channel:['Medio de contacto preferido','Preferred contact method'],call:['Llamada','Phone call'],
   attend:['¿Podrás acompañarme? *','Will you be there? *'],yes:['Sí, asistiré','Yes, I will attend'],group:['Tu grupo','Your party'],total:['Personas que asistirán, incluyéndote *','Guests attending, including you *'],companion:['Nombre del acompañante','Guest name'],kids:['Menores incluidos en el total','Children included in the total'],food:['Alergias o restricciones alimentarias por persona','Food allergies or dietary restrictions by guest'],access:['Apoyo de movilidad o accesibilidad','Mobility or accessibility requests'],forIsa:['Para Isabella','For Isabella'],song:['Canción y artista','Song and artist'],note:['Escríbele un mensaje a Isabella','Leave a message for Isabella'],consent:['Autorizo a la familia a usar los datos que comparto para organizar la celebración y contactarme sobre el evento. *','I agree that the family may use the information I provide to plan the celebration and contact me about this event. *'],
@@ -122,7 +128,7 @@ function setLang(value) {
   document.documentElement.lang=value;
   $('#language').textContent=value==='es'?'EN':'ES';
   $('#music').setAttribute('aria-label',value==='es'?'Música':'Music');
-  $('.scroll').setAttribute('aria-label',tr('when'));
+  $('.scroll').setAttribute('aria-label',tr('countdown'));
   document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
   renderCalendar();
   renderGuest();
@@ -135,56 +141,104 @@ function count(){let n=Math.max(0,Math.floor((Date.parse('2027-02-06T21:00:00Z')
 document.body.classList.add('locked');
 const breeze = $('#brisa');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const film = $('#film'), intro = $('#intro'), skipButton = $('#skip');
+let done=false, frame=0, lastProgress=0;
+let screenHeight, coverHeight;
+if ('scrollRestoration' in history) history.scrollRestoration='manual';
+window.scrollTo(0,0);
+function measureFilm(){
+  if (done) return;
+  screenHeight=intro.clientHeight;
+  coverHeight=intro.clientWidth*16/9;
+  positionFilm();
+}
+function positionFilm(){
+  // Acomoda el encuadre durante las partículas, sin deformar el sello.
+  const t=Math.min(1, Math.max(0, (film.currentTime-4.1)/1.9));
+  const remaining=1-t*t*(3-2*t);
+  const scale=Math.max(1, screenHeight/coverHeight);
+  const shift=Math.min(0,(screenHeight-coverHeight)*.46);
+  film.style.transform='translateY('+(shift*remaining)+'px) scale('+(1+(scale-1)*remaining)+')';
+  intro.style.setProperty('--veil',remaining);
+  skipButton.style.opacity=film.currentTime>6.6?'0':'1';
+  skipButton.disabled=film.currentTime>6.6;
+}
+measureFilm();
+window.addEventListener('resize',measureFilm);
 function playBreeze() {
-  if (!started || reducedMotion.matches || document.hidden) return;
+  if (!done || reducedMotion.matches || document.hidden) return;
   breeze.muted = true;
-  breeze.play().catch(() => { /* The illustrated poster stays visible. */ });
+  breeze.play().catch(()=>{});
 }
 function finish() {
+  if(done) return;
+  done=true;
   clearTimeout(timer);
-  $('#intro').classList.add('hidden');
-  $('#main').inert = false;
+  cancelAnimationFrame(frame);
+  window.removeEventListener('resize',measureFilm);
+  film.pause();
+  intro.inert=true;
+  intro.classList.add('leaving');
+  $('#main').inert=false;
   document.body.classList.remove('locked');
   document.body.classList.add('opened');
-  if (!reducedMotion.matches) {
-    if (breeze.readyState >= 1 && !breeze.error && breeze.currentTime > 2) breeze.currentTime = 0;
-    playBreeze();
-  }
+  playBreeze();
+  setTimeout(()=>{
+    intro.classList.add('hidden');
+    film.removeAttribute('src');
+    film.load();
+  },reducedMotion.matches ? 0 : 450);
 }
-function start(skip = false) {
-  if (!started) {
-    started = true;
-    if (skip) playBreeze();
-    audio.play().then(() => $('#music').textContent = '❚❚').catch(() => {});
-  }
-  if (skip || reducedMotion.matches) return finish();
-  $('#intro').classList.add('opening');
-  $('#open').disabled = true;
-  setTimeout(playBreeze, 6700);
-  timer = setTimeout(finish, 8000);
+function watchFilm(){
+  if(done || document.hidden) return;
+  positionFilm();
+  if(film.ended) return finish();
+  frame=requestAnimationFrame(watchFilm);
 }
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) breeze.pause();
+function watchdog(){
+  clearTimeout(timer);
+  if (done || document.hidden) return;
+  lastProgress=film.currentTime;
+  timer=setTimeout(()=>{
+    if(document.hidden || done) return;
+    if(film.currentTime<=lastProgress+.01) finish();
+    else watchdog();
+  },5000);
+}
+function playIntro(){
+  if (done || document.hidden) return;
+  film.muted=true;
+  film.play().catch(()=>{if(!document.hidden && film.paused) finish()});
+  cancelAnimationFrame(frame);
+  watchFilm();
+  watchdog();
+}
+function start(skip=false){
+  if(done) return;
+  if(started){ if(skip) finish(); return; }
+  started=true;
+  window.scrollTo(0,0);
+  audio.play().catch(()=>{});
+  if(skip || reducedMotion.matches || film.error) return finish();
+  intro.classList.add('opening');
+  $('#open').disabled=true;
+  skipButton.hidden=false;
+  playIntro();
+}
+film.addEventListener('ended',finish);
+film.addEventListener('error',()=>{if(started)finish()});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){film.pause();breeze.pause();cancelAnimationFrame(frame);clearTimeout(timer);}
+  else if(done) playBreeze();
+  else if(started) playIntro();
+});
+reducedMotion.addEventListener('change',()=>{
+  if(reducedMotion.matches){breeze.pause();if(started && !done) finish();}
   else playBreeze();
 });
-reducedMotion.addEventListener('change', () => {
-  if (reducedMotion.matches) breeze.pause();
-  else playBreeze();
-});
-$('#open').onclick=()=>start();$('#skip').onclick=()=>start(true);$('#music').onclick=()=>{if(audio.paused)audio.play().then(()=>$('#music').textContent='❚❚').catch(()=>{});else{audio.pause();$('#music').textContent='♫';}};
-// Stagger the glints so that light travels outwards from the wax seal.
-const glints = $('#glints');
-for (let index = 0; index < 72; index++) {
-  const spark = document.createElement('i');
-  const angle = index * 2.39996;
-  const radius = 0.24 + Math.random() * 0.76;
-  spark.style.setProperty('--x', Math.cos(angle) * radius * 54 + '%');
-  spark.style.setProperty('--y', Math.sin(angle) * radius * 50 - 6 + '%');
-  spark.style.setProperty('--size', (index % 5 ? 2 + Math.random() * 5 : 12 + Math.random() * 10) + 'px');
-  spark.style.setProperty('--delay', (0.55 + Math.random() * 3.35) + 's');
-  spark.style.setProperty('--flight', (2.9 + Math.random() * 1.3) + 's');
-  glints.append(spark);
-}
+$('#open').onclick=()=>start();
+skipButton.onclick=()=>start(true);
+$('#music').onclick=()=>{if(audio.paused)audio.play().catch(()=>{});else audio.pause()};
 form.onsubmit=async event=>{
   event.preventDefault();
   const status=$('#status').value;
@@ -275,16 +329,13 @@ async function prepare() {
     await img.decode();
   };
   async function loadMedia(element) {
-    if (!offlinePreview) {
-      const response = await fetch(element.src);
-      if (!response.ok) throw Error();
-      element.src = URL.createObjectURL(await response.blob());
-    }
-    if (element.readyState >= 3) return;
+    // Usa la descarga nativa una sola vez, incluso si se agota la espera.
+    if (element.readyState >= 3 || element.error) return;
     await new Promise(resolve => {
-      element.addEventListener('canplay', resolve, {once:true});
-      element.addEventListener('error', resolve, {once:true});
-      element.load();
+      const ready=()=>{element.removeEventListener('canplay',ready);element.removeEventListener('error',ready);resolve()};
+      element.addEventListener('canplay',ready);
+      element.addEventListener('error',ready);
+      if(element.networkState===0) element.load();
     });
   }
   async function getGuest() {
@@ -302,13 +353,15 @@ async function prepare() {
     if(Array.isArray(list)) photos=list.filter(url=>typeof url==='string' && url.trim());
     await Promise.allSettled(photos.map(image));
   }
-  const backgrounds = ['.upper-paper','#details','.venue','.blush','.clock'].map((selector,i)=>{
-    const pseudo = i===0 ? null : i===4 ? '::after' : '::before';
+  const backgrounds = ['#details','.venue','.blush','.clock'].map((selector,i)=>{
+    const pseudo = i===3 ? '::after' : '::before';
     const style=getComputedStyle($(selector),pseudo).backgroundImage;
     return style.slice(5,-2);
   });
-  const tasks = [getGuest(),album(),document.fonts.ready,image(breeze.poster),
-    ...backgrounds.filter(Boolean).map(image),loadMedia(audio),loadMedia(breeze)];
+  const tasks = [getGuest(),album(),document.fonts.ready,image(breeze.poster),image(film.poster),
+    ...Array.from(document.images, img=>img.decode()),
+    ...['32px Parisienne','19px Cormorant','italic 19px Cormorant'].map(f=>document.fonts.load(f)),
+    ...backgrounds.filter(Boolean).map(image),loadMedia(film),loadMedia(audio),loadMedia(breeze)];
   let complete=0;
   await Promise.all([wait(1650),...tasks.map(async task=>{
     await Promise.race([task.catch(()=>{}),wait(16000)]);
@@ -323,6 +376,17 @@ async function prepare() {
   $('#loading').classList.add('ready');
   setTimeout(()=>$('#loading').remove(),650);
 }
+for(const section of document.querySelectorAll('.section, footer')){
+  const petals=document.createElement('div');
+  petals.className='petals';
+  petals.setAttribute('aria-hidden','true');
+  for(let i=0;i<8;i++){
+    const petal=document.createElement('i');
+    petal.style.cssText='left:'+(i%2?91+Math.random()*7:Math.random()*7)+'%;animation-delay:-'+Math.random()*14+'s;animation-duration:'+(10+Math.random()*7)+'s';
+    petals.append(petal);
+  }
+  section.append(petals);
+}
 await prepare();
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const reveal = new IntersectionObserver(entries => {
@@ -333,7 +397,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
       }
     }
   }, {threshold: 0});
-  document.querySelectorAll('.section').forEach(section => {
+  document.querySelectorAll('.section, .schedule li').forEach(section => {
     section.classList.add('reveal');
     reveal.observe(section);
   });
