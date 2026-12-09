@@ -4,7 +4,7 @@ import {resolve,extname,dirname,sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import handler from './api/router.js';
 const pub=resolve(dirname(fileURLToPath(import.meta.url)),'public');
-const types={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.avif':'image/avif','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.svg':'image/svg+xml','.json':'application/json'};
+const types={'.ttf':'font/ttf','.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.jpeg':'image/jpeg','.jpg':'image/jpeg','.png':'image/png','.avif':'image/avif','.webp':'image/webp','.mp4':'video/mp4','.mp3':'audio/mpeg','.svg':'image/svg+xml','.json':'application/json'};
 function json(res,status,data,headers={}){res.writeHead(status,{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store',...headers});res.end(JSON.stringify(data));}
 function serve(res, path) {
   try {
