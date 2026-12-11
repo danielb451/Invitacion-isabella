@@ -533,19 +533,39 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
 @media (prefers-reduced-motion:reduce) { .floral-corner { animation:none; } }
 
 
+/* Ramas largas que continúan cada ramo a lo largo del borde visible. */
 .floral-sprig {
-  position:absolute; width:min(38%,170px); aspect-ratio:1;
-  background:url('/assets/rosas.webp') center / contain no-repeat;
-  mix-blend-mode:multiply; opacity:.73;
-  mask-image:radial-gradient(ellipse 99% 100% at top right,#000 56%,transparent 95%);
-  -webkit-mask-image:radial-gradient(ellipse 99% 100% at top right,#000 56%,transparent 95%);
-  animation:side-flowers 8s ease-in-out infinite alternate;
+  position:absolute;
+  width:37%;
+  height:50%;
+  pointer-events:none;
+  opacity:.92;
+  animation:side-flowers 8s ease-in-out infinite;
 }
-.sprig-left { left:-16%; top:36%; scale:-1 1; transform-origin:left top; }
-.sprig-right { right:-16%; bottom:25%; scale:1 -1; transform-origin:right bottom; animation-delay:-4s; }
+.floral-sprig::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('/assets/rama-lateral.webp') right top / contain no-repeat;
+}
+.sprig-right {
+  right:-3%;
+  top:4%;
+  transform-origin:right top;
+}
+.sprig-left {
+  left:-3%;
+  bottom:4%;
+  transform-origin:left bottom;
+  animation-duration:10.4s;
+  animation-delay:-4.5s;
+}
+.sprig-left::before { transform:rotate(180deg); }
+.floral-corner { z-index:1; }
 @keyframes side-flowers {
-  from { transform:translate(0,0) rotate(-3deg); }
-  to { transform:translate(-2px,5px) rotate(4deg); }
+  0%,100% { transform:rotate(-2deg) skewX(-.5deg); }
+  45% { transform:rotate(2.7deg) skewX(1.8deg); }
+  72% { transform:rotate(.5deg) skewX(-.8deg); }
 }
 .brand {
   background:#f8eddf; padding:32px 6% 36px;
