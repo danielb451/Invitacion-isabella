@@ -443,29 +443,51 @@ body:not(.opened) .clock .cartouche,body:not(.opened) .clock::after{opacity:0}
 
 .scroll-story { position:relative; isolation:isolate; background:#fcf5e9; }
 .floral-stage {
-  position:sticky; top:0; height:100vh; height:100svh;
-  margin-bottom:-100vh; margin-bottom:-100svh;
+  /* La altura visible cambia cuando se retraen las barras del navegador. */
+  --floral-viewport:100vh;
+  position:sticky;
+  top:0;
+  height:var(--floral-viewport);
+  margin-bottom:calc(-1 * var(--floral-viewport));
   pointer-events:none; overflow:hidden;
   background:radial-gradient(ellipse at 50% 46%, #fffbf2 11%, #f8ebd9 100%);
 }
+@supports (height:100dvh) {
+  .floral-stage { --floral-viewport:100dvh; }
+}
 .floral-corner {
   position:absolute;
-  width:66%; aspect-ratio:1;
-  background:url('/assets/rosas.webp') center / contain no-repeat;
+  width:82%;
+  aspect-ratio:1;
+  opacity:.93;
   mix-blend-mode:multiply;
+  animation:floral-breeze 8.5s ease-in-out infinite;
+}
+.floral-corner::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('/assets/rosas.webp') center / contain no-repeat;
   -webkit-mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
   mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
-  opacity:.86;
-  animation:floral-breeze 10s ease-in-out infinite alternate;
 }
-.floral-corner.top { top:-5px; right:-7px; transform-origin:right top; }
+.floral-corner.top {
+  top:-9px;
+  right:-10px;
+  transform-origin:right top;
+}
 .floral-corner.bottom {
-  bottom:-5px; left:-7px; rotate:180deg;
-  animation-delay:-3.4s; transform-origin:center;
+  bottom:-9px;
+  left:-10px;
+  transform-origin:left bottom;
+  animation-duration:10.5s;
+  animation-delay:-4.1s;
 }
+.floral-corner.bottom::before { transform:rotate(180deg); }
 @keyframes floral-breeze {
-  from { transform:rotate(-1deg) translate(0,0); }
-  to { transform:rotate(1.7deg) translate(3px,3px); }
+  0%,100% { transform:rotate(-1.7deg) scale(1); }
+  38% { transform:rotate(3.2deg) scale(1.027,1.015); }
+  67% { transform:rotate(-.55deg) scale(1.012,1.007); }
 }
 .story-content { position:relative; }
 .story-content :is(.section,.jump,footer) { background:transparent; }
@@ -511,7 +533,6 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
 @media (prefers-reduced-motion:reduce) { .floral-corner { animation:none; } }
 
 
-.floral-corner { width:76%; opacity:.93; }
 .floral-sprig {
   position:absolute; width:min(38%,170px); aspect-ratio:1;
   background:url('/assets/rosas.webp') center / contain no-repeat;
