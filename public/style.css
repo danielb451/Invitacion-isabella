@@ -153,7 +153,7 @@ footer p { margin: 16px 0 20px; font-style: italic; }
 .reveal.visible { opacity:1; transform:none; }
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important;transition:none!important;scroll-behavior:auto!important; } .reveal {opacity:1;transform:none;} }
 /* A single warm paper tone throughout the scrolling invitation. */
-:root { --paper: #f7e8d5; --ink: #54342d; }
+:root { --paper:#fce2e9; --ink:#472b38; }
 body { background-color: #ead9c4; }
 main, .section, .clock, .venue, .blush, .rsvp, footer, .jump { background: var(--paper); }
 main { overflow: clip; }
@@ -613,8 +613,8 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
   transform-origin:bottom right;
 }
 @keyframes garden-sway {
-  from { transform:scale(1.003); }
-  to { transform:scale(1.024) translateY(-.25%); }
+  from { transform:scale(1.17,1.003); }
+  to { transform:scale(1.19,1.024) translateY(-.25%); }
 }
 @keyframes branch-sway {
   0% { transform:rotate(-2deg) skewX(-1deg); }
@@ -624,3 +624,102 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
 @media (prefers-reduced-motion:reduce) {
   .garden-art,.garden-branch { animation:none; }
 }
+
+/* Rosado del jardín en los controles, el papel y la portada. */
+:root {
+  --rose-ink:#692d48;
+  --rose-button:#893e60;
+  --rose-line:#bc8098;
+  --rose-surface:#fff3f7;
+}
+body { background:#ecd0d9; }
+main { box-shadow:0 14px 80px #58283a26; }
+.stationery { background-color:#f8dce5; }
+.stationery::before,.stationery::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+.stationery::before { background:#f1b7ce41; mix-blend-mode:soft-light; }
+.stationery::after {
+  inset:auto 0 0;
+  height:19%;
+  background:linear-gradient(transparent,#f8d5dfb8 92%,#f8d5df);
+}
+.stationery .scroll { z-index:1; width:44px; height:44px; padding:0; }
+.inscription { color:var(--rose-ink); }
+#loading,.brand { background:#f8dce5; }
+#loading progress { accent-color:var(--rose-button); }
+#loading progress::-webkit-progress-bar { background:#ebbacb; }
+#loading progress::-webkit-progress-value { background:var(--rose-button); }
+#loading small,.brand,.brand .monogram { color:var(--rose-ink); }
+.button {
+  background:var(--rose-button);
+  color:#fff7fa;
+  border-color:#edbdce;
+  box-shadow:0 0 0 1px var(--rose-button),0 4px 12px #6c355128;
+}
+.button:focus-visible,.fixed-controls button:focus-visible { outline:2px solid #6d2d49; outline-offset:4px; }
+.fixed-controls button,.skip,.scroll,.location-close button {
+  background:#fff0f5ed;
+  border-color:#c68fa5;
+  color:var(--rose-ink);
+}
+.opening .skip { background:#fff0f5dd; }
+.scroll::before { border-color:var(--rose-ink); }
+h2,h3,summary,.parents,.schedule time,#details .letter { color:var(--rose-ink); }
+#calendar,.countdown div,.family::before,details { border-color:#bc809894; }
+#calendar b,.countdown b,.placeholder i { color:var(--rose-ink); }
+.schedule ol::before { background:var(--rose-line); }
+.schedule li::before { background:#fff3f7; border-color:var(--rose-line); }
+.schedule svg { stroke:#a66583; }
+.jump a,.text-button,.back { color:var(--rose-ink); text-decoration-color:#ae6d89; }
+.window,.map { outline-color:var(--rose-line); }
+.placeholder { background:#f7d8e4; }
+.placeholder::before { opacity:.64; }
+.controls button,.brand-panel .social a,.brand-panel,.brand .made,.brand { border-color:#c78ba1; }
+form input:not([type=radio]):not([type=checkbox]),form textarea,.rsvp form select {
+  background:#fff4f7e8;
+  border-color:#c794a9;
+  color:var(--ink);
+}
+form input,form textarea,select { accent-color:var(--rose-button); }
+#location-dialog,.brand-panel,.brand-panel .social a {
+  background:var(--rose-surface);
+  color:var(--rose-ink);
+}
+#location-dialog,#location-dialog .map { border-color:#cf9fb2; }
+#location-dialog .map { background:#fbe2e9; }
+
+.scroll-story,.floral-stage { background:#f8d5df; }
+.garden-art { transform:scaleX(1.17); }
+.garden-art::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:
+    linear-gradient(#f8d5df 0%,#f8d5df00 8%),
+    linear-gradient(90deg,transparent 7%,#fce1e797 24%,#fce1e74a 50%,#fce1e797 76%,transparent 93%);
+}
+.garden-branch { width:19%; opacity:.75; }
+.branch-top-left,.branch-bottom-left { left:-5%; }
+.branch-top-right,.branch-bottom-right { right:-5%; }
+.story-content .section { padding-inline:15cqw; }
+.story-content #details { padding-inline:16cqw; }
+.story-content .clock { padding:22cqw 13cqw 14cqw; }
+.story-content .venue { padding-inline:13cqw; }
+.story-content .section h2 { text-wrap:balance; }
+.cartouche h2 { font-size:clamp(28px,7.1cqw,41px); }
+.cartouche p { font-size:clamp(10px,2.85cqw,15px); margin:3cqw auto 5cqw; }
+.countdown b { font-size:clamp(25px,7.2cqw,44px); }
+.countdown small { font-size:clamp(9px,2.45cqw,13px); }
+
+.falling-petals i:nth-child(13) { --left:29%; --duration:15s; --delay:-5s; --size:8px; }
+.falling-petals i:nth-child(14) { --left:73%; --duration:12s; --delay:-10s; --size:9px; }
+.falling-petals i:nth-child(15) { --left:39%; --duration:18s; --delay:-14s; --size:7px; }
+.falling-petals i:nth-child(16) { --left:83%; --duration:19s; --delay:-12s; --size:11px; }
+.falling-petals i:nth-child(17) { --left:12%; --duration:20s; --delay:-17s; --size:7px; }
+.falling-petals i:nth-child(18) { --left:67%; --duration:16s; --delay:-2s; --size:7px; }
+.falling-petals i:nth-child(19) { --left:48%; --duration:17s; --delay:-8s; --size:8px; }
+.falling-petals i:nth-child(20) { --left:94%; --duration:18s; --delay:-15s; --size:11px; }
