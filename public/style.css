@@ -723,3 +723,33 @@ form input,form textarea,select { accent-color:var(--rose-button); }
 .falling-petals i:nth-child(18) { --left:67%; --duration:16s; --delay:-2s; --size:7px; }
 .falling-petals i:nth-child(19) { --left:48%; --duration:17s; --delay:-8s; --size:8px; }
 .falling-petals i:nth-child(20) { --left:94%; --duration:18s; --delay:-15s; --size:11px; }
+
+.story-content .clock { padding:19cqw 6cqw 13cqw; }
+.clock .cartouche {
+  position:relative;
+  isolation:isolate;
+  width:min(100%,392px);
+  min-height:clamp(211px,63cqw,279px);
+  margin:auto;
+  padding:43px 10% 36px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.clock-frame {
+  position:absolute;
+  width:100%;
+  height:100%;
+  inset:0;
+  z-index:-1;
+  filter:drop-shadow(0 4px 9px #71304a20);
+  pointer-events:none;
+}
+.cartouche h2 { font-size:clamp(26px,6.7cqw,37px); }
+.cartouche p { margin:8px 0 13px; }
+.cartouche .countdown { width:100%; }
+.cartouche .countdown b { font-size:clamp(24px,6.7cqw,37px); }
+.cartouche .countdown small { letter-spacing:.065em; }
+#album .window { background:#f7d8e4; }
+#album #reel img { object-fit:contain; object-position:center; }
+.controls[hidden] { display:none; }

@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8d5df"><meta name="description" content="Isabella · Mis XV años · 6 de febrero de 2027"><title>Isabella · XV</title><link rel="stylesheet" href="/style.css?v=paleta-rosa-floral"></head><body>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f8d5df"><meta name="description" content="Isabella · Mis XV años · 6 de febrero de 2027"><title>Isabella · XV</title><link rel="stylesheet" href="/style.css?v=marco-y-album"></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="roseInk" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .49 0 0 0 0 .22 0 0 0 0 .29 0 -1 0 1 0"/></filter></defs></svg>
 <div id="loading" role="status"><div><img class="signature" src="/assets/firma.webp" alt="Isabella"><progress max="100" value="0"></progress><small id="percent">0%</small></div></div>
 <div id="intro" inert class="intro">
@@ -34,7 +34,17 @@
 <div class="story-content">
 <section class="section clock" id="cuenta">
 <div class="cartouche">
-
+<svg class="clock-frame" viewBox="0 0 400 290" preserveAspectRatio="none" aria-hidden="true">
+  <defs>
+    <path id="clock-outline" d="M200 9 C224 29 236 33 271 27 Q314 18 334 51 Q368 53 375 81 Q378 92 376 110 Q374 131 391 145 Q374 159 376 180 Q378 198 375 209 Q368 237 334 239 Q314 272 271 263 C236 257 224 261 200 281 C176 261 164 257 129 263 Q86 272 66 239 Q32 237 25 209 Q22 198 24 180 Q26 159 9 145 Q26 131 24 110 Q22 92 25 81 Q32 53 66 51 Q86 18 129 27 C164 33 176 29 200 9Z"/>
+    <linearGradient id="clock-rose" x2=".9" y2="1">
+      <stop stop-color="#ecd0bf"/><stop offset=".48" stop-color="#bf7b91"/><stop offset="1" stop-color="#ecb7bf"/>
+    </linearGradient>
+  </defs>
+  <use href="#clock-outline" fill="#ffe8ef" stroke="url(#clock-rose)" stroke-width="6"/>
+  <use href="#clock-outline" transform="translate(8 6) scale(.96)" fill="#fff3f3" stroke="#ba9478" stroke-width="1.7"/>
+  <use href="#clock-outline" transform="translate(13 10) scale(.935 .931)" fill="none" stroke="#d9a6ac" stroke-width=".95"/>
+</svg>
 <h2 data-t="countdown"></h2><p data-t="waitingDay"></p>
 <div class="countdown" id="countdown"></div></div>
 </section>
