@@ -2,7 +2,8 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="roseInk" color-interpolation-filters="sRGB"><feColorMatrix values="0 0 0 0 .49 0 0 0 0 .22 0 0 0 0 .29 0 -1 0 1 0"/></filter></defs></svg>
 <div id="loading" role="status"><div><img class="signature" src="/assets/firma.webp" alt="Isabella"><progress max="100" value="0"></progress><small id="percent">0%</small></div></div>
 <div id="intro" inert class="intro">
-  <video id="film" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/assets/sello.webp" src="/assets/apertura.mp4" aria-hidden="true"></video>
+  <video id="film" muted playsinline webkit-playsinline disablepictureinpicture disableremoteplayback preload="auto" poster="/assets/sello-flow.webp" src="/assets/apertura-flow.mp4" aria-hidden="true"></video>
+  <div class="wax-highlight" aria-hidden="true"></div>
   <button id="open" class="open-surface"><span class="open-label" data-t="open">Toca para abrir</span></button>
   <button id="skip" hidden class="skip" data-t="skip">Omitir animación</button>
 </div>
@@ -11,7 +12,7 @@
 <main id="main" inert>
 <section class="hero">
   <div class="stationery">
-    <video id="brisa" muted playsinline loop preload="auto" poster="/assets/isabella.webp" src="/assets/brisa.mp4" aria-label="Quinceañera ilustrada de espaldas con mariposas y cabello al viento"></video>
+    <video id="brisa" muted playsinline loop preload="auto" poster="/assets/portada-flow.webp" src="/assets/brisa.mp4" aria-label="Quinceañera ilustrada de espaldas con mariposas y cabello al viento"></video>
     <div class="inscription">
       <p class="eyebrow" data-t="xv">MIS XV AÑOS</p><h1 aria-label="Isabella"><img class="signature" src="/assets/firma.webp" alt="Isabella"></h1>
       
@@ -21,12 +22,12 @@
     <a href="#cuenta" class="scroll" aria-label="Ver detalles">⌄</a>
   </div>
 </section>
+<div class="scroll-story">
+<div class="floral-stage" aria-hidden="true"><div class="floral-corner top"></div><div class="floral-corner bottom"></div><div class="floral-sprig sprig-left"></div><div class="floral-sprig sprig-right"></div></div>
+<div class="story-content">
 <section class="section clock" id="cuenta">
 <div class="cartouche">
-<svg class="border" viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
-<defs><path id="edge" d="M200 10 C233 44 320 0 343 46 Q385 48 382 98 Q374 133 396 150 Q374 167 382 202 Q385 252 343 254 C320 300 233 256 200 290 C167 256 80 300 57 254 Q15 252 18 202 Q26 167 4 150 Q26 133 18 98 Q15 48 57 46 C80 0 167 44 200 10Z"/></defs>
-<use href="#edge" fill="#fffaef" stroke="#d29e91" stroke-width="5"/><use href="#edge" transform="translate(7 5) scale(.965)" fill="none" stroke="#b89760" stroke-width="1.6"/><use href="#edge" transform="translate(12 9) scale(.94)" fill="none" stroke="#d5b580"/>
-</svg>
+
 <h2 data-t="countdown"></h2><p data-t="waitingDay"></p>
 <div class="countdown" id="countdown"></div></div>
 </section>
@@ -48,13 +49,12 @@
 </section>
 <section class="section venue" id="lugar">
   <h2 data-t="event"></h2>
-  <div class="room"><img src="/assets/salon.webp" alt="Beautiful Creation Events Center"></div>
+
   <div class="venue-inner"><svg class="pin" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 29S6 19 6 12a10 10 0 0 1 20 0c0 7-10 17-10 17Z"/><circle cx="16" cy="12" r="3.5"/></svg><p class="eyebrow" data-t="day"></p><p data-t="time"></p>
     <h3>Beautiful Creation Events Center</h3>
     <p>13590 Minnieville Rd<br>Woodbridge, VA 22192</p>
-    <iframe class="map" title="Beautiful Creation Events Center · Woodbridge" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Beautiful%20Creation%20Events%20Center%2C%2013590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192&amp;z=16&amp;output=embed"></iframe>
-    <a class="button" href="https://share.google/nC7cGha6hKx3TpQR6" target="_blank" rel="noopener noreferrer" data-t="map"></a>
-    <button id="copy" class="text-button" data-t="copy"></button><small id="copied" role="status"></small>
+    <button class="button" id="reveal-location" type="button" data-t="revealLocation"></button>
+
   </div>
 </section>
 <section class="section album" id="album">
@@ -65,7 +65,7 @@
     <button type="button" id="pause"></button><button type="button" id="next">›</button>
   </div>
 </section>
-<section class="section blush"><h2 data-t="dress"></h2><img class="gala" src="/assets/gala.webp" alt=""><h3 data-t="formal"></h3><p data-t="outfit"></p><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p data-t="colors"></p></section>
+<section class="section blush"><h2 data-t="dress"></h2><img class="gala" src="/assets/gala-transparente.webp" alt=""><h3 data-t="formal"></h3><p data-t="outfit"></p><div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p data-t="colors"></p></section>
 <section class="section schedule"><h2 data-t="schedule"></h2><p data-t="plan"></p><ol><li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 6h26v20H3z M3 7l13 11L29 7 M3 26l10-10m6 0 10 10"/></svg><time datetime="16:00">4:00 pm</time><h3 data-t="act0"></h3></li>
 <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24 2 8l8 7 6-11 6 11 8-7-2 16Z M5 27h22 M4 20h24"/></svg><time datetime="17:00">5:00 pm</time><h3 data-t="act1"></h3></li>
 <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 6v8q3 5 6 0V6 M5 6v21 M29 27V6q-6 5-4 13h4 M23 16a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><time datetime="19:00">7:00 pm</time><h3 data-t="act2"></h3></li>
@@ -96,7 +96,9 @@
 <p id="feedback" role="status"></p><a class="button" id="retry" hidden data-t="wa" target="_blank" rel="noopener"></a>
 </section>
 <footer><h2 aria-label="Isabella"><img class="signature" src="/assets/firma.webp" alt="Isabella"></h2><p data-t="thanks">Gracias por ser parte de mi historia.</p><a class="back" href="#main" data-t="top"></a></footer>
-<section class="brand">
+</div></div>
+<section class="brand" aria-label="Bauttech Soluciones Tecnológicas">
+<div class="brand-panel">
 <p class="made" data-t="made"></p><div class="monogram">BS</div><strong>BAUTTECH SOLUCIONES</strong><small>TECNOLOGÍAS</small>
 <button id="want" aria-expanded="false" data-t="want"></button>
 <form id="lead" hidden>
@@ -110,4 +112,16 @@
 <button class="button" data-t="quote"></button></form>
 <p id="notice" role="status"></p>
 <div class="social"><a id="business" href="https://wa.me/59177952882" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.instagram.com/bauttechsoluciones/" target="_blank" rel="noopener">Instagram</a></div>
-<small>© Bauttech Soluciones Tecnológicas</small></section></main><script type="module" src="/app.js"></script></body></html>
+<small>© Bauttech Soluciones Tecnológicas</small></div></section></main>
+<dialog id="location-dialog" aria-labelledby="location-title">
+    <form method="dialog" class="location-close"><button type="submit" autofocus data-t="closeLocation"></button></form>
+    <h2 id="location-title" data-t="where"></h2>
+    <p>Beautiful Creation Events Center<br><span class="modal-address">13590 Minnieville Rd, Woodbridge, VA 22192</span></p>
+    <iframe class="map" title="Beautiful Creation Events Center · Woodbridge" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" data-src="https://maps.google.com/maps?q=Beautiful%20Creation%20Events%20Center%2C%2013590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192&amp;z=16&amp;output=embed"></iframe>
+    <div class="location-actions">
+      <a class="button" href="https://share.google/nC7cGha6hKx3TpQR6" target="_blank" rel="noopener noreferrer">Google Maps ↗</a>
+      <a class="button" href="https://maps.apple.com/?daddr=13590%20Minnieville%20Rd%2C%20Woodbridge%2C%20VA%2022192" target="_blank" rel="noopener noreferrer">Apple Maps ↗</a>
+    </div>
+    <button id="copy" type="button" class="text-button" data-t="copy"></button><small id="copied" role="status"></small>
+</dialog>
+<script type="module" src="/app.js"></script></body></html>

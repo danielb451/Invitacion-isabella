@@ -7,6 +7,7 @@ let lang='es', guest=null, failed=false, started=false, timer;
 const offlinePreview = location.protocol === 'file:';
 const code = offlinePreview || location.pathname==='/index.html' ? '' : location.pathname.slice(1);
 const words = {
+  revealLocation:['Revelar ubicación','Reveal location'], closeLocation:['Cerrar','Close'],
   when:['Fecha','Date'], where:['Lugar','Venue'], album:['Álbum','Album'], reply:['Confirmar','RSVP'],
   message:['Hay personas que han estado presentes en cada etapa de mi vida. Al cumplir quince años, quiero que estés conmigo para bailar, reír y guardar un recuerdo más a tu lado.','Some people have been there through every chapter of my life. As I turn fifteen, I want you by my side to dance, laugh and make one more memory together.'],
   parentsNote:['Mamá y papá, gracias por cada abrazo, cada consejo y por hacer de este día un sueño compartido.','Mom and Dad, thank you for every hug, every word of advice and for making this day a dream we share.'],
@@ -63,6 +64,20 @@ function renderCalendar() {
     '  Woodbridge\\, VA 22192','URL:https://share.google/nC7cGha6hKx3TpQR6','END:VEVENT','END:VCALENDAR',''];
   $('#ics').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(lines.join('\r\n'));
 }
+const locationDialog = $('#location-dialog');
+const revealLocation = $('#reveal-location');
+const venueMap = locationDialog.querySelector('iframe');
+revealLocation.addEventListener('click', () => {
+  locationDialog.showModal();
+  if (!venueMap.hasAttribute('src')) venueMap.src = venueMap.dataset.src;
+});
+locationDialog.addEventListener('click', event => {
+  if (event.target !== locationDialog) return;
+  const box = locationDialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right ||
+      event.clientY < box.top || event.clientY > box.bottom) locationDialog.close();
+});
+locationDialog.addEventListener('close', () => revealLocation.focus({preventScroll:true}));
 $('#copy').onclick = async () => {
   const address = '13590 Minnieville Rd, Woodbridge, VA 22192';
   try {
@@ -143,25 +158,39 @@ const breeze = $('#brisa');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const film = $('#film'), intro = $('#intro'), skipButton = $('#skip');
 let done=false, frame=0, lastProgress=0;
-let screenHeight, coverHeight;
 if ('scrollRestoration' in history) history.scrollRestoration='manual';
 window.scrollTo(0,0);
+let frameStart, frameEnd;
 function measureFilm(){
-  if (done) return;
-  screenHeight=intro.clientHeight;
-  coverHeight=intro.clientWidth*16/9;
+  if(done) return;
+  const width=intro.clientWidth, height=intro.clientHeight;
+  const w=Math.max(width,height*9/16);
+  const h=w*16/9;
+  frameStart={w,x:(width-w)/2,y:(height-h)/2};
+  const box=$('.stationery').getBoundingClientRect();
+  const origin=intro.getBoundingClientRect();
+  frameEnd={w:box.width,x:box.left-origin.left,y:box.top-origin.top};
+  intro.style.setProperty('--frame-w',w+'px');
+  intro.style.setProperty('--frame-h', h+'px');
+  intro.style.setProperty('--wax-x', (frameStart.x + .497*w)+'px');
+  intro.style.setProperty('--wax-y', (frameStart.y + .528*h)+'px');
   positionFilm();
 }
 function positionFilm(){
-  // Acomoda el encuadre durante las partículas, sin deformar el sello.
-  const t=Math.min(1, Math.max(0, (film.currentTime-4.1)/1.9));
-  const remaining=1-t*t*(3-2*t);
-  const scale=Math.max(1, screenHeight/coverHeight);
-  const shift=Math.min(0,(screenHeight-coverHeight)*.46);
-  film.style.transform='translateY('+(shift*remaining)+'px) scale('+(1+(scale-1)*remaining)+')';
-  intro.style.setProperty('--veil',remaining);
-  skipButton.style.opacity=film.currentTime>6.6?'0':'1';
-  skipButton.disabled=film.currentTime>6.6;
+  // El cambio de encuadre ocurre en el tramo marfil del único video.
+  const progress=Number.isFinite(film.duration) && film.duration>0 ? film.currentTime/film.duration : 0;
+  const u=Math.max(0,Math.min(1,(progress-.72)/.135));
+  const t=u*u*(3-2*u);
+  const mix=key=>frameStart[key]+(frameEnd[key]-frameStart[key])*t;
+  film.style.transform='translate3d('+mix('x')+'px,'+mix('y')+'px,0) scale('+(mix('w')/frameStart.w)+')';
+  intro.style.setProperty('--paper-opacity', 1-t);
+  const seconds = film.currentTime;
+  const pulse = Math.max(0, Math.min(1, (seconds-.13)/.52, (1.78-seconds)/.84));
+  intro.style.setProperty('--wax-light', pulse*pulse*(3-2*pulse));
+  const wash = Math.max(0, Math.min(1, (seconds-6.04)/.57, (7.16-seconds)/.5));
+  intro.style.setProperty('--ivory-wash', wash*wash*(3-2*wash));
+  skipButton.style.opacity=progress>.75?'0':'1';
+  skipButton.disabled=progress>.75;
 }
 measureFilm();
 window.addEventListener('resize',measureFilm);
@@ -178,6 +207,8 @@ function finish() {
   window.removeEventListener('resize',measureFilm);
   film.pause();
   intro.inert=true;
+  // La película ya termina en el retrato. No se añade un segundo fundido marfil.
+  if(film.ended) positionFilm();
   intro.classList.add('leaving');
   $('#main').inert=false;
   document.body.classList.remove('locked');
@@ -187,7 +218,7 @@ function finish() {
     intro.classList.add('hidden');
     film.removeAttribute('src');
     film.load();
-  },reducedMotion.matches ? 0 : 450);
+  },reducedMotion.matches ? 0 : 520);
 }
 function watchFilm(){
   if(done || document.hidden) return;
@@ -225,7 +256,7 @@ function start(skip=false){
   skipButton.hidden=false;
   playIntro();
 }
-film.addEventListener('ended',finish);
+film.addEventListener('ended',()=>finish());
 film.addEventListener('error',()=>{if(started)finish()});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden){film.pause();breeze.pause();cancelAnimationFrame(frame);clearTimeout(timer);}
@@ -375,17 +406,6 @@ async function prepare() {
   $('#intro').inert=false;
   $('#loading').classList.add('ready');
   setTimeout(()=>$('#loading').remove(),650);
-}
-for(const section of document.querySelectorAll('.section, footer')){
-  const petals=document.createElement('div');
-  petals.className='petals';
-  petals.setAttribute('aria-hidden','true');
-  for(let i=0;i<8;i++){
-    const petal=document.createElement('i');
-    petal.style.cssText='left:'+(i%2?91+Math.random()*7:Math.random()*7)+'%;animation-delay:-'+Math.random()*14+'s;animation-duration:'+(10+Math.random()*7)+'s';
-    petals.append(petal);
-  }
-  section.append(petals);
 }
 await prepare();
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {

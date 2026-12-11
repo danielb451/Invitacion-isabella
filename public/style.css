@@ -43,7 +43,7 @@ button:focus-visible, a:focus-visible, select:focus-visible { outline: 3px solid
 .stationery {
   height: auto;
   aspect-ratio: 9 / 16;
-  background: #fff6ec url('/assets/isabella.webp') center / cover;
+  background: #fff6ec url('/assets/portada-flow.webp') center / cover;
   overflow: hidden;
   container-type: inline-size;
 }
@@ -350,7 +350,7 @@ h2,.blush h2,.open-label,#details .parents,.blush h3,.countdown b{
 .blush{padding:26cqw 8cqw 24cqw}
 .blush::before,.schedule::before{inset:0 0 auto;height:48cqw;background:url('/assets/cerezo.webp') top center/100% auto no-repeat;mask-image:linear-gradient(black 30%,transparent)}
 .blush::after,.schedule::after{inset:auto 0 0;height:48cqw;background:url('/assets/rosas.webp') right top/73% auto no-repeat;transform:rotate(180deg);mask-image:linear-gradient(black 20%,transparent)}
-.gala{display:block;width:100%;margin:8cqw auto 5cqw;mix-blend-mode:multiply;animation:float 5s infinite ease-in-out}
+.gala{display:block;width:100%;margin:8cqw auto 5cqw;animation:float 5s infinite ease-in-out}
 @keyframes float{50%{translate:0 -5px}}
 .blush h3{font-size:9cqw;color:#81424a}
 .blush p{max-width:70cqw;font-style:normal}
@@ -407,3 +407,147 @@ body:not(.opened) .fixed-controls{opacity:0;visibility:hidden}
 body:not(.opened) .clock .cartouche,body:not(.opened) .clock::after{opacity:0}
 .opened .clock .cartouche,.opened .clock::after{transition:opacity 1.25s .65s ease;opacity:1}
 .intro .skip{top:max(14px,env(safe-area-inset-top));bottom:auto;left:auto;right:12px;transform:none;font-size:11px;min-height:40px}
+
+
+/* El encuadre pasa del sobre entero al rectángulo exacto de la portada. */
+#intro{background:transparent}
+#intro::before{background:#f2c6b5 url('/assets/sello-flow.webp') center/cover;filter:blur(22px);transform:scale(1.25);opacity:var(--paper-opacity,1)}
+#intro #film{width:var(--frame-w);height:var(--frame-h);left:0;top:0;transform-origin:top left;object-fit:contain;background:transparent;will-change:transform}
+#intro .open-label{top:calc(50% + var(--frame-h)*.207);font-size:clamp(19px,calc(var(--frame-w)*.072),34px);line-height:1.1}
+#intro .open-label::after{margin-top:5px}
+#intro .skip{top:auto;bottom:max(12px,env(safe-area-inset-bottom));max-height:42px}
+
+.wax-highlight {
+  position:absolute;
+  z-index:1;
+  top:var(--wax-y, 53%);
+  left:var(--wax-x, 50%);
+  width:calc(var(--frame-w) * .25);
+  aspect-ratio:1;
+  transform:translate(-50%,-50%);
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(ellipse, #fff6cfcb 0%, #ffd89883 50%, transparent 72%);
+  mix-blend-mode:screen;
+  opacity:var(--wax-light,0);
+}
+#intro::after {
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:#fffdf9;
+  opacity:var(--ivory-wash,0);
+}
+
+
+.scroll-story { position:relative; isolation:isolate; background:#fcf5e9; }
+.floral-stage {
+  position:sticky; top:0; height:100vh; height:100svh;
+  margin-bottom:-100vh; margin-bottom:-100svh;
+  pointer-events:none; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 46%, #fffbf2 11%, #f8ebd9 100%);
+}
+.floral-corner {
+  position:absolute;
+  width:66%; aspect-ratio:1;
+  background:url('/assets/rosas.webp') center / contain no-repeat;
+  mix-blend-mode:multiply;
+  -webkit-mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
+  mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
+  opacity:.86;
+  animation:floral-breeze 10s ease-in-out infinite alternate;
+}
+.floral-corner.top { top:-5px; right:-7px; transform-origin:right top; }
+.floral-corner.bottom {
+  bottom:-5px; left:-7px; rotate:180deg;
+  animation-delay:-3.4s; transform-origin:center;
+}
+@keyframes floral-breeze {
+  from { transform:rotate(-1deg) translate(0,0); }
+  to { transform:rotate(1.7deg) translate(3px,3px); }
+}
+.story-content { position:relative; }
+.story-content :is(.section,.jump,footer) { background:transparent; }
+.story-content :is(.section,footer)::before,
+.story-content :is(.section,footer)::after { content:none; }
+.story-content .section { padding:24cqw 12cqw 21cqw; }
+.story-content .clock { padding:23cqw 9cqw 14cqw; }
+.clock .cartouche { padding:0; }
+.story-content #details { padding:24cqw 14cqw; }
+.story-content .jump { width:max-content; max-width:85%; margin:auto; gap:1cqw 3cqw; }
+.story-content .venue { padding:22cqw 9cqw 23cqw; }
+.venue-inner {
+  border:0; box-shadow:none; background:transparent; margin:0;
+  padding:clamp(232px,76cqw,375px) 3cqw 0;
+  position:relative; isolation:isolate;
+}
+.venue-inner::before {
+  content:""; display:block; position:absolute; z-index:-1;
+  inset:0 -4cqw auto; width:auto; height:clamp(220px,72cqw,355px);
+  border:none; margin:0;
+  background:url('/assets/lugar-rosa.webp') center / contain no-repeat;
+}
+.venue-inner .pin { display:none; }
+#reveal-location { margin-top:17px; }
+html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overflow:hidden; }
+#location-dialog {
+  position:fixed; width:min(92vw,460px); max-height:calc(100dvh - 28px); padding:18px 18px 12px;
+  color:#54342d; background:#fffaee; border:1px solid #c59b6a; border-radius:21px;
+  box-shadow:0 14px 55px #3e292d52; text-align:center;
+}
+#location-dialog::backdrop { background:#3e272940; backdrop-filter:blur(5px); }
+.location-close { display:flex; justify-content:flex-end; }
+.location-close button {
+  min-height:44px; padding:0 14px; border:1px solid #d6b795; border-radius:24px;
+  color:#733e48; background:#fff8ee;
+}
+#location-dialog h2 { margin:4px 0 9px; font-size:clamp(32px,9vw,44px); }
+.modal-address { font-size:.89em; }
+#location-dialog .map { border:1px solid #dcbea4; outline:none; border-radius:13px; height:clamp(160px,34dvh,300px); margin:16px auto; }
+.location-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+.location-actions .button { padding:9px 15px; font-size:17px; }
+#location-dialog #copy { margin:10px auto 0; }
+@media (prefers-reduced-motion:reduce) { .floral-corner { animation:none; } }
+
+
+.floral-corner { width:76%; opacity:.93; }
+.floral-sprig {
+  position:absolute; width:min(38%,170px); aspect-ratio:1;
+  background:url('/assets/rosas.webp') center / contain no-repeat;
+  mix-blend-mode:multiply; opacity:.73;
+  mask-image:radial-gradient(ellipse 99% 100% at top right,#000 56%,transparent 95%);
+  -webkit-mask-image:radial-gradient(ellipse 99% 100% at top right,#000 56%,transparent 95%);
+  animation:side-flowers 8s ease-in-out infinite alternate;
+}
+.sprig-left { left:-16%; top:36%; scale:-1 1; transform-origin:left top; }
+.sprig-right { right:-16%; bottom:25%; scale:1 -1; transform-origin:right bottom; animation-delay:-4s; }
+@keyframes side-flowers {
+  from { transform:translate(0,0) rotate(-3deg); }
+  to { transform:translate(-2px,5px) rotate(4deg); }
+}
+.brand {
+  background:#f8eddf; padding:32px 6% 36px;
+  border-top:1px solid #d8b995;
+}
+.brand-panel {
+  position:relative; isolation:isolate; overflow:hidden;
+  padding:32px 6% 28px; border:1px solid #d4b186;
+  border-radius:48% 48% 19px 19px / 30px 30px 19px 19px;
+  background:#fff7ea;
+}
+.brand-panel::before,.brand-panel::after {
+  content:""; position:absolute; z-index:-1; pointer-events:none;
+  width:43%; aspect-ratio:1; background:url('/assets/rosas.webp') center / contain no-repeat;
+  mix-blend-mode:multiply; opacity:.51;
+  mask-image:radial-gradient(ellipse 100% 100% at right top,#000 48%,transparent 87%);
+}
+.brand-panel::before { top:0; right:0; }
+.brand-panel::after { bottom:0; left:0; rotate:180deg; }
+.brand .made { position:relative; font:25px/1.2 Parisienne,cursive; padding-bottom:17px; margin-bottom:19px; }
+.brand .monogram { font:bold italic 42px/1 Cormorant,Georgia,serif; }
+.brand-panel #want { font:clamp(24px,7vw,34px)/1.1 Parisienne,cursive; }
+.brand-panel .social a { border-radius:24px; background:#fffcf1b8; }
+@media (prefers-reduced-motion:reduce) {
+  .floral-sprig,.floral-corner { animation:none; }
+}
