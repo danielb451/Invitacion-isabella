@@ -13,7 +13,8 @@ async function redis(...args){
   if(!result.ok || data.error) throw Error('Database unavailable');
   return data.result;
 }
-const deadline=Date.parse('2027-01-24T05:00:00Z');
+// Medianoche del 19 de enero en Virginia. El día 18 queda incluido.
+const deadline=Date.parse('2027-01-19T05:00:00Z');
 async function body(req){req.setEncoding('utf8');let s='';for await(const chunk of req){s+=chunk;if(s.length>65536)throw Error('Solicitud demasiado grande');}return JSON.parse(s||'{}');}
 function valid(b){return typeof b.name==='string'&&b.name.trim().length>0&&b.name.length<=120&&Number.isInteger(b.passes)&&b.passes>=1&&b.passes<=100&&['es','en'].includes(b.lang);}
 function publicInvite({name,passes,lang,status,confirmed},closed) {

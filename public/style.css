@@ -441,7 +441,7 @@ body:not(.opened) .clock .cartouche,body:not(.opened) .clock::after{opacity:0}
 }
 
 
-.scroll-story { position:relative; isolation:isolate; background:#fcf5e9; }
+.scroll-story { position:relative; isolation:isolate; background:#ffedf1; }
 .floral-stage {
   /* La altura visible cambia cuando se retraen las barras del navegador. */
   --floral-viewport:100vh;
@@ -450,44 +450,10 @@ body:not(.opened) .clock .cartouche,body:not(.opened) .clock::after{opacity:0}
   height:var(--floral-viewport);
   margin-bottom:calc(-1 * var(--floral-viewport));
   pointer-events:none; overflow:hidden;
-  background:radial-gradient(ellipse at 50% 46%, #fffbf2 11%, #f8ebd9 100%);
+  background:#ffedf1;
 }
 @supports (height:100dvh) {
   .floral-stage { --floral-viewport:100dvh; }
-}
-.floral-corner {
-  position:absolute;
-  width:82%;
-  aspect-ratio:1;
-  opacity:.93;
-  mix-blend-mode:multiply;
-  animation:floral-breeze 8.5s ease-in-out infinite;
-}
-.floral-corner::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:url('/assets/rosas.webp') center / contain no-repeat;
-  -webkit-mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
-  mask-image:radial-gradient(ellipse 100% 100% at right top,#000 51%,transparent 91%);
-}
-.floral-corner.top {
-  top:-9px;
-  right:-10px;
-  transform-origin:right top;
-}
-.floral-corner.bottom {
-  bottom:-9px;
-  left:-10px;
-  transform-origin:left bottom;
-  animation-duration:10.5s;
-  animation-delay:-4.1s;
-}
-.floral-corner.bottom::before { transform:rotate(180deg); }
-@keyframes floral-breeze {
-  0%,100% { transform:rotate(-1.7deg) scale(1); }
-  38% { transform:rotate(3.2deg) scale(1.027,1.015); }
-  67% { transform:rotate(-.55deg) scale(1.012,1.007); }
 }
 .story-content { position:relative; }
 .story-content :is(.section,.jump,footer) { background:transparent; }
@@ -530,43 +496,9 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
 .location-actions { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
 .location-actions .button { padding:9px 15px; font-size:17px; }
 #location-dialog #copy { margin:10px auto 0; }
-@media (prefers-reduced-motion:reduce) { .floral-corner { animation:none; } }
 
 
-/* Ramas largas que continúan cada ramo a lo largo del borde visible. */
-.floral-sprig {
-  position:absolute;
-  width:37%;
-  height:50%;
-  pointer-events:none;
-  opacity:.92;
-  animation:side-flowers 8s ease-in-out infinite;
-}
-.floral-sprig::before {
-  content:"";
-  position:absolute;
-  inset:0;
-  background:url('/assets/rama-lateral.webp') right top / contain no-repeat;
-}
-.sprig-right {
-  right:-3%;
-  top:4%;
-  transform-origin:right top;
-}
-.sprig-left {
-  left:-3%;
-  bottom:4%;
-  transform-origin:left bottom;
-  animation-duration:10.4s;
-  animation-delay:-4.5s;
-}
-.sprig-left::before { transform:rotate(180deg); }
-.floral-corner { z-index:1; }
-@keyframes side-flowers {
-  0%,100% { transform:rotate(-2deg) skewX(-.5deg); }
-  45% { transform:rotate(2.7deg) skewX(1.8deg); }
-  72% { transform:rotate(.5deg) skewX(-.8deg); }
-}
+
 .brand {
   background:#f8eddf; padding:32px 6% 36px;
   border-top:1px solid #d8b995;
@@ -589,6 +521,106 @@ html:has(#location-dialog[open]), html:has(#location-dialog[open]) body { overfl
 .brand .monogram { font:bold italic 42px/1 Cormorant,Georgia,serif; }
 .brand-panel #want { font:clamp(24px,7vw,34px)/1.1 Parisienne,cursive; }
 .brand-panel .social a { border-radius:24px; background:#fffcf1b8; }
+
+
+.falling-petals { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.falling-petals i {
+  --sway:26px;
+  position:absolute;
+  top:0;
+  left:var(--left);
+  width:var(--size,11px);
+  height:calc(var(--size,11px)*1.35);
+  border-radius:68% 32% 62% 38% / 72% 56% 44% 28%;
+  background:linear-gradient(135deg,#fff2f1 0%,#efa8bb 58%,#c9708d 100%);
+  opacity:0;
+  animation:petal-descent var(--duration) linear var(--delay) infinite;
+}
+.falling-petals i:nth-child(odd) { --sway:-28px; }
+.falling-petals i:nth-child(1) { --left:8%; --duration:13s; --delay:-3s; --size:12px; }
+.falling-petals i:nth-child(2) { --left:22%; --duration:17s; --delay:-11s; --size:9px; }
+.falling-petals i:nth-child(3) { --left:35%; --duration:18s; --delay:-7s; --size:8px; }
+.falling-petals i:nth-child(4) { --left:77%; --duration:15s; --delay:-4s; }
+.falling-petals i:nth-child(5) { --left:64%; --duration:14s; --delay:-9s; --size:8px; }
+.falling-petals i:nth-child(6) { --left:92%; --duration:12s; --delay:-6s; --size:14px; }
+.falling-petals i:nth-child(7) { --left:16%; --duration:16s; --delay:-14s; }
+.falling-petals i:nth-child(8) { --left:45%; --duration:19s; --delay:-15s; --size:8px; }
+.falling-petals i:nth-child(9) { --left:86%; --duration:16s; --delay:-2s; --size:10px; }
+.falling-petals i:nth-child(10) { --left:56%; --duration:18s; --delay:-12s; --size:9px; }
+.falling-petals i:nth-child(11) { --left:5%; --duration:15s; --delay:-10s; --size:10px; }
+.falling-petals i:nth-child(12) { --left:96%; --duration:14s; --delay:-11s; --size:8px; }
+@keyframes petal-descent {
+  0% { transform:translate3d(0,-24px,0) rotate(6deg); opacity:0; }
+  12%,86% { opacity:.64; }
+  30% { transform:translate3d(var(--sway),calc(var(--floral-viewport)*.3),0) rotate(76deg); }
+  64% { transform:translate3d(calc(var(--sway)*-.55),calc(var(--floral-viewport)*.64),0) rotate(185deg); }
+  100% { transform:translate3d(var(--sway),calc(var(--floral-viewport) + 20px),0) rotate(310deg); opacity:0; }
+}
 @media (prefers-reduced-motion:reduce) {
-  .floral-sprig,.floral-corner { animation:none; }
+  .falling-petals { display:none; }
+}
+
+.garden-art {
+  position:absolute;
+  inset:0;
+  background:url('/assets/jardin-rosado-florido.webp') center / 100% 100% no-repeat;
+  animation:garden-sway 16s ease-in-out infinite alternate;
+}
+.garden-branch {
+  position:absolute;
+  width:22%;
+  height:32%;
+  animation:branch-sway var(--branch-duration) ease-in-out var(--branch-delay) infinite alternate;
+  opacity:.86;
+}
+.garden-branch::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:url('/assets/rama-lateral.webp') right top / contain no-repeat;
+  transform:scale(var(--branch-x,1),var(--branch-y,1));
+}
+.branch-top-left {
+  --branch-x:-1;
+  --branch-duration:8.7s;
+  --branch-delay:-3s;
+  top:6%;
+  left:-3%;
+  transform-origin:top left;
+}
+.branch-top-right {
+  --branch-duration:10.6s;
+  --branch-delay:-6s;
+  top:10%;
+  right:-1%;
+  transform-origin:top right;
+}
+.branch-bottom-left {
+  --branch-x:-1;
+  --branch-y:-1;
+  --branch-duration:9.7s;
+  --branch-delay:-4s;
+  bottom:4%;
+  left:-1%;
+  transform-origin:bottom left;
+}
+.branch-bottom-right {
+  --branch-y:-1;
+  --branch-duration:8.4s;
+  --branch-delay:-2s;
+  bottom:8%;
+  right:-3%;
+  transform-origin:bottom right;
+}
+@keyframes garden-sway {
+  from { transform:scale(1.003); }
+  to { transform:scale(1.024) translateY(-.25%); }
+}
+@keyframes branch-sway {
+  0% { transform:rotate(-2deg) skewX(-1deg); }
+  52% { transform:rotate(2.6deg) skewX(1.4deg); }
+  100% { transform:rotate(-.9deg) skewX(.4deg); }
+}
+@media (prefers-reduced-motion:reduce) {
+  .garden-art,.garden-branch { animation:none; }
 }
